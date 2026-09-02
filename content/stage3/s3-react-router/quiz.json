@@ -1,0 +1,39 @@
+{
+  "topic": "s3-react-router",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小吴做一个后台管理系统，需求：未登录时访问 /dashboard 要自动跳回 /login。在 React Router 里，下列哪种是惯用做法？",
+      "options": [
+        { "key": "A", "text": "给路由配置加一个 beforeEnter 守卫字段，在里面返回 '/login'" },
+        { "key": "B", "text": "写一个 RequireAuth 包装组件：渲染时先检查登录态，未登录就渲染 <Navigate to=\"/login\" replace />，已登录就渲染 <Outlet />" },
+        { "key": "C", "text": "在每个页面组件的 useEffect 里判断登录态，未登录就执行 window.location.href = '/login'" },
+        { "key": "D", "text": "让服务器对 /dashboard 配置 301 重定向到 /login" }
+      ],
+      "answer": "B",
+      "explanation": "React Router 没有 Vue Router 那样的全局守卫钩子，惯用「包装组件 + Navigate」在渲染前拦截；需要进页前预取数据或集中鉴权时，可用路由的 loader。beforeEnter 是 Vue Router 的概念。",
+      "perOption": {
+        "A": "错。React Router 没有内置的 beforeEnter 之类守卫字段，写了不生效——那是 Vue Router 的 API。",
+        "B": "对。守卫本质就是一个普通组件：渲染前校验，不满足用 Navigate 重定向，replace 让回退不会绕回受保护页。",
+        "C": "错。能跳转但会整页刷新、丢失应用状态，而且每个页面都要复制一遍判断逻辑，无法集中管理。",
+        "D": "错。登录态是运行时状态，服务器并不知道；301 是给固定资源迁移用的。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "judge",
+      "stem": "项目用 BrowserRouter（history 模式）部署上线后，用户在 /orders 页按下 F5 刷新却看到 404。同事说：「需要在服务器上把所有未命中的路径回退到 index.html 才能解决。」这种说法正确吗？",
+      "answer": true,
+      "explanation": "正确。history 模式用 pushState 改 URL，应用内跳转没问题；但刷新时浏览器真的向服务器请求 /orders 这个路径，服务器上并没有对应文件，于是 404。标配解法是配置回退路由（fallback）：任何未命中的路径都返回 index.html，让应用重新启动后由前端路由表渲染对应页面。"
+    },
+    {
+      "id": "q3",
+      "type": "fill",
+      "stem": "填空：嵌套路由中，父路由组件里用来「挂载子路由页面」的那个组件叫 ____（英文，注意大小写）。（用英文作答）",
+      "answer": ["Outlet"],
+      "accept": [["Outlet", "outlet", "<Outlet />"]],
+      "explanation": "Outlet 是嵌套路由的「出口」：父布局（侧边栏、顶栏）渲染一次，子路由匹配到的组件就显示在 Outlet 的位置，URL 变化只换出口内容。"
+    }
+  ]
+}

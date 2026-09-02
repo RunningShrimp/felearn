@@ -1,0 +1,51 @@
+{
+  "topic": "s5-mini-vue-reactivity",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小陈照着本页手写完了 reactive + track/trigger。他做了个实验：在 effect 外面直接写 console.log(state.count)，然后把 state.count 改成 2，控制台却没有任何新的打印。程序没报错，Proxy 的 set 拦截器也确实执行了。最可能的原因是什么？",
+      "options": [
+        { "key": "A", "text": "Proxy 的 set 拦截器里忘了 return true，导致写入静默失败" },
+        { "key": "B", "text": "读取发生在 effect 外面，track 执行时 activeEffect 是 null，这次读取没有登记任何依赖，写入自然无人可通知" },
+        { "key": "C", "text": "console.log 会缓存读取结果，之后不会再执行" },
+        { "key": "D", "text": "count 是基本类型，Proxy 拦不住它的读取，所以 track 根本没被调用" }
+      ],
+      "answer": "B",
+      "explanation": "依赖收集的前提是\"在 effect 执行期间读取\"：effect 外读取时 activeEffect 为 null，track 直接返回，该属性名下没有任何 effect；写入时 trigger 取不到名单，什么都不发生。",
+      "perOption": {
+        "A": "错。set 里漏写 return true 在严格模式下会抛 TypeError（程序报错），而题目说程序没报错，且写入本身也执行了。",
+        "B": "对。track 的第一行就是 if (!activeEffect) return——effect 之外没有活跃副作用可登记，依赖名单为空，trigger 自然广播不出去。",
+        "C": "错。console.log 没有缓存机制，它只执行一次是因为没有任何机制让它重新执行。",
+        "D": "错。被代理的是包含 count 的对象 state，读取 state.count 触发的是对象属性的 get 拦截，Proxy 完全拦得住。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "multi",
+      "stem": "小陈把手写版交给同事 review，下面是他代码里真实存在的几处做法。请问哪些会导致响应式行为出问题（本页实现还没有 cleanup、没有嵌套支持）？",
+      "options": [
+        { "key": "A", "text": "effect 里写了 const { count } = state，之后只读写解构出来的 count 变量" },
+        { "key": "B", "text": "effect 里用 if (state.ok) 才读取 state.text；当 ok 从 true 变 false 后，text 的依赖名单里还挂着这个 effect" },
+        { "key": "C", "text": "effect 里通过 ref 的 .value 读一个计数，修改 .value 后 effect 自动重跑了" },
+        { "key": "D", "text": "trigger 里没有拷贝 Set，直接 deps.forEach((eff) => eff()) 就开始遍历重跑" }
+      ],
+      "answer": ["A", "B", "D"],
+      "explanation": "解构拿走的是普通值（丢失响应）；没有 cleanup 时分支切换会残留旧依赖；不拷贝集合就遍历，effect 重跑中再触发 track/trigger 可能引发遍历与修改的冲突。C 是本页实现的正常能力。",
+      "perOption": {
+        "A": "错选不得。解构出来的 count 是普通数字，之后的读写完全绕开 Proxy，track/trigger 都不会发生，响应式确实丢了——它有问题，应选。",
+        "B": "应选。没有 cleanup 机制时，effect 重跑只增不减依赖：ok 变 false 后 text 虽然不再被读取，但旧登记还在，改 text 会触发一次不必要的重跑。",
+        "C": "不应选。ref 的 getter/setter 里同样做了登记与广播，.value 修改触发重跑正是预期行为，没有问题。",
+        "D": "应选。effect 重跑过程中可能再次读写同一属性并改动这个 Set，边遍历边改集合的行为不可靠，所以参考实现里先 [...deps] 拷贝一份。"
+      }
+    },
+    {
+      "id": "q3",
+      "type": "fill",
+      "stem": "补全这条闭环的三个关键名字：effect 首次执行时把自己赋给全局变量 ____；随后读取 state.count 触发 ____，把它登记进依赖集合；之后写入 state.count 触发 ____，取出集合并重跑。（按出现顺序填三个英文标识符）",
+      "answer": ["activeEffect", "track", "trigger"],
+      "accept": [["activeEffect", "当前活跃副作用"], ["track", "收集依赖"], ["trigger", "触发更新"]],
+      "explanation": "闭环三件套：activeEffect（effect 执行期间的自我标记）→ track（读时登记进 targetMap 三层仓库）→ trigger（写时广播、重跑名单里的 effect）。"
+    }
+  ]
+}

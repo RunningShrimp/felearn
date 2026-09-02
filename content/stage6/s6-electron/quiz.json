@@ -1,0 +1,45 @@
+{
+  "topic": "s6-electron",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小陈在用 Electron 写一个桌面记事本，页面上的「保存」按钮需要把文本写入本地文件。评审时他拿到了四个方案，其中既安全又可行的是？",
+      "options": [
+        { "key": "A", "text": "在 BrowserWindow 配置里开启 nodeIntegration: true，页面里直接 require('fs') 写文件，少一次 IPC 往返" },
+        { "key": "B", "text": "在 preload 里用 contextBridge 暴露一个 saveFile(text) 方法，内部经 ipcRenderer.invoke 让主进程用 fs 写入" },
+        { "key": "C", "text": "页面里用 fetch 把内容 POST 到 file:// 协议的地址，让文件系统接收" },
+        { "key": "D", "text": "把保存按钮做成 <a download> 链接，让用户每次手动另存到本地" }
+      ],
+      "answer": "B",
+      "explanation": "正确姿势是 preload 白名单 + IPC：能力收敛成一个明确的 saveFile 方法，真正执行写文件的是可信的主进程，符合最小权限原则。",
+      "perOption": {
+        "A": "错。功能上能跑，但等于把全部 Node 权限交给页面代码，一旦被 XSS 注入即可任意读写系统文件，是 Electron 安全的第一红线。",
+        "B": "对。页面只能按白名单按钮，写盘动作由有权限的主进程完成，边界清晰、可控可审计。",
+        "C": "错。fetch 只能发 HTTP 类请求，渲染进程没有「向本地文件系统写文件」的接口，file:// 也不是这么用的。",
+        "D": "错。这只是让用户手动另存副本，路径与时机都不可控，无法实现应用内一键保存的需求。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "judge",
+      "stem": "同事说：「渲染进程里能直接 require('node:fs') 才说明配置最合理——跳过了 IPC 往返，性能更好。」这种说法正确吗？",
+      "answer": false,
+      "explanation": "不正确。能 require 恰恰说明开了 nodeIntegration，安全上是重大隐患：页面一旦被注入恶意脚本，就继承全部 Node 权限。IPC 的少量往返开销在绝大多数场景可以忽略，它换来的是权限隔离这道安全边界——这是拿毫秒级性能换系统级安全，非常值得。"
+    },
+    {
+      "id": "q3",
+      "type": "sort",
+      "stem": "把「用户点击保存按钮，笔记被写入本地文件」在 Electron 中的完整链路按先后顺序排列：",
+      "items": [
+        { "key": "a", "text": "页面按钮的回调里调用 window.electronAPI.saveFile(text)" },
+        { "key": "b", "text": "Electron 启动，运行 package.json 中 main 字段指定的主进程脚本" },
+        { "key": "c", "text": "preload 脚本执行，用 contextBridge 把 saveFile 挂到 window 上" },
+        { "key": "d", "text": "主进程 new BrowserWindow 创建窗口并开始加载页面" },
+        { "key": "e", "text": "ipcMain.handle 收到请求，主进程用 fs 写入文件，结果沿 IPC 返回" }
+      ],
+      "answer": ["b", "d", "c", "a", "e"],
+      "explanation": "主进程最先启动（b），再创建窗口加载页面（d）；页面代码运行前 preload 必须先执行完成白名单挂载（c）；用户点击后才发起调用（a）；最终由有权限的主进程完成写盘并把结果送回（e）。"
+    }
+  ]
+}

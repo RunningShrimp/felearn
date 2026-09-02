@@ -1,0 +1,50 @@
+{
+  "topic": "s3-vue-composition",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小林在 <script setup> 里写了 let count = ref(0)，模板里用双大括号插值显示 count。他在点击处理函数里写的是 count = 5，结果点击后页面上的数字纹丝不动。最可能的原因是什么？",
+      "options": [
+        { "key": "A", "text": "ref 包装的值只能在模板里改，脚本里改不动" },
+        { "key": "B", "text": "脚本里对 ref 读写要走 .value：应写 count.value = 5；直接 count = 5 只是把变量改指向普通数字 5，没有触发任何响应式更新" },
+        { "key": "C", "text": "还得先用 reactive 把 ref 再包一层才能修改" },
+        { "key": "D", "text": "要调用专门的更新方法 count.update(5) 才会生效" }
+      ],
+      "answer": "B",
+      "explanation": "ref 返回的是一个带 .value 的响应式引用对象，脚本里必须通过 count.value 读写；直接对 count 赋值会让变量指向一个普通数字，脱离了响应式系统，所以页面不更新。",
+      "perOption": {
+        "A": "错。脚本里完全可以通过 .value 修改 ref 的值，这正是标准用法。",
+        "B": "对。count.value = 5 才是修改被盯梢的那个值；count = 5 丢掉了响应式引用。",
+        "C": "错。reactive 不能包装基本类型，也不能这样嵌套 ref，属于凭空发明的方法。",
+        "D": "错。ref 没有 update 方法，更新就是给 count.value 赋值。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "multi",
+      "stem": "小周开发购物车：总价 total 由商品数组 prices 派生；点击「下单」后要把订单写入 localStorage 并清空表单。下列做法哪些是组合式 API 的正确姿势？",
+      "options": [
+        { "key": "A", "text": "total 用 computed 定义：prices 不变时重复读取直接命中缓存，不重复计算" },
+        { "key": "B", "text": "「写 localStorage、清空表单」这类副作用逻辑，用 watch 监听订单状态变化来触发，或干脆放进提交按钮的点击函数里" },
+        { "key": "C", "text": "在 computed 回调里顺手写 localStorage、改其他响应式数据，一个函数全搞定，是推荐写法" },
+        { "key": "D", "text": "computed 的结果也是响应式的，模板里可以直接使用" }
+      ],
+      "answer": ["A", "B", "D"],
+      "explanation": "computed 负责派生值且自带缓存；副作用（写缓存、清表单、发请求）应交给 watch 或事件处理函数。在 computed 里做副作用会破坏「纯计算」的定位，还可能引发循环更新。",
+      "perOption": {
+        "A": "对。缓存是 computed 的核心特性，依赖不变就不重算。",
+        "B": "对。副作用与「派生值」是两类事，用 watch 或事件函数承载更清晰。",
+        "C": "错。computed 应保持纯计算；在里面做副作用可能导致依赖被意外修改、触发循环更新告警。",
+        "D": "对。computed 返回的是响应式引用，模板直接用且能随依赖自动更新。"
+      }
+    },
+    {
+      "id": "q3",
+      "type": "judge",
+      "stem": "小赵说：「<script setup> 顶层的代码在组件每次页面更新时都会重新执行一遍，所以顶层定义的变量根本存不住状态，必须全部放 ref 里。」这种说法正确吗？",
+      "answer": false,
+      "explanation": "不正确。<script setup> 顶层代码只在组件实例创建时执行一次；页面更新时重新执行的是模板渲染部分，setup 不会重跑。用 ref 的原因是「让数据被 Vue 追踪、变化时触发更新」，而不是为了防止变量被重置。当然，普通变量改了不会触发页面更新，需要驱动视图的数据确实应声明为 ref。"
+    }
+  ]
+}

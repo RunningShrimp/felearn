@@ -1,0 +1,39 @@
+{
+  "topic": "s5-mini-bundler",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小赵手写打包器：入口 main.js import 了 math.js，math.js 又 import 了 utils.js，项目里还有一个没被任何文件引用的 legacy.js。构建依赖图这一步，正确的做法是什么？",
+      "options": [
+        { "key": "A", "text": "只解析入口 main.js 的 import 就够了，因为浏览器从入口开始执行" },
+        { "key": "B", "text": "从入口出发解析每个模块的 import，把新依赖递归加入图，直到不再出现新模块；legacy.js 不进图" },
+        { "key": "C", "text": "扫描项目目录下所有 .js 文件，全部解析后打进依赖图" },
+        { "key": "D", "text": "按文件名字母序逐个解析打包，保证产物顺序稳定" }
+      ],
+      "answer": "B",
+      "explanation": "依赖图是『从入口可达』的图：递归解析每个模块的 import，直到闭包完整。未被引用的文件不在可达集里，不进图、也不进产物——这也是为什么项目里没被 import 的代码不会出现在 bundle 中。",
+      "perOption": {
+        "A": "错。utils.js 是 main.js 的间接依赖，不递归跟进，产物里就缺代码，运行时 require 会直接报错。",
+        "B": "对。递归 + 已访问标记，构建出完整的可达依赖闭包，这正是 webpack/Rollup 依赖分析的主干。",
+        "C": "错。全量扫描会把无用代码（如 legacy.js）也打进产物，体积失控；打包器只认『从入口可达』，不认『目录里存在』。",
+        "D": "错。打包顺序由依赖关系决定（依赖先就绪），与文件名字母序无关。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "judge",
+      "stem": "小周观察到：自己手打的 bundle 里，每个模块被包成 function (exports, require) {...}，runtime 里还有一个 __cache 对象。他说：「这套设计是为了保证模块顶层代码只执行一次、所有使用方拿到同一个导出对象（单例）。」这种说法正确吗？",
+      "answer": true,
+      "explanation": "正确。模块包装成函数后由 runtime 统一调度执行；__require 在执行模块前先把它登记进 __cache，后续任何地方再 require 同一模块都直接命中缓存返回同一个 exports——math.js 被两个模块依赖，顶层代码也只跑一遍，这正是 CommonJS 执行模型里『模块单例』的来源。"
+    },
+    {
+      "id": "q3",
+      "type": "fill",
+      "stem": "小赵把产物改写规则默写在纸上：`import { add } from './math.js'` 改写后，模块内部通过调用 ____（填一个英文单词，模块函数的第二个参数）拿到依赖；runtime 里用 ____（填一个英文单词，小赵给缓存表起的名字，也是 require 第一行查询的对象）保证模块只执行一次。",
+      "answer": ["require", "cache"],
+      "accept": [["require"], ["cache", "__cache", "缓存表"]],
+      "explanation": "模块被包装成 function (exports, require) {...}，import 改写成 const {add} = require('math.js')；runtime 的 __require 先查缓存表（示例中叫 __cache），未命中才执行模块并登记，从而实现模块单例。"
+    }
+  ]
+}

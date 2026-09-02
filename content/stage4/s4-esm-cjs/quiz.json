@@ -1,0 +1,50 @@
+{
+  "topic": "s4-esm-cjs",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小陈写了两个文件：counter.cjs 里是 let count = 0; module.exports = { count }; 且 100ms 后有代码把内部 count 改成 1。main.cjs 里在 0ms 用 const { count } = require('./counter.cjs') 导入，并在 200ms 时 console.log(count)。请问打印出多少？如果把两个文件改成 ESM 版（export let count / import { count }），打印又是多少？",
+      "options": [
+        { "key": "A", "text": "CJS 版输出 0，ESM 版输出 1：前者是值拷贝的快照，后者是实时同步的只读绑定" },
+        { "key": "B", "text": "两个版本都输出 1：模块导出天然是实时同步的" },
+        { "key": "C", "text": "两个版本都输出 0：导入方拿到的是导入那一刻的固定值，之后都不会变" },
+        { "key": "D", "text": "CJS 版输出 1，ESM 版输出 0：const 解构会冻结 CJS 的值，而 ESM 绑定是只读的所以读不到新值" }
+      ],
+      "answer": "A",
+      "explanation": "CommonJS 导出的是值拷贝：导入方拿到的是导出那一刻的快照，源模块后续变化不影响它；ESM 导出的是只读绑定：不允许导入方重新赋值，但会实时跟随源模块的值。",
+      "perOption": {
+        "A": "对。这正是「值拷贝 vs 只读绑定」的标准表现：CJS 快照停在导出那一刻，ESM 绑定实时跟随源模块。",
+        "B": "错。实时同步是 ESM 的特性，CJS 没有这个能力，这正是老 Node 项目里大量「改了不生效」问题的根源。",
+        "C": "错。这个描述只符合 CJS 的值拷贝；ESM 绑定会跟着源模块实时变化。",
+        "D": "错。两处都说反了：CJS 拷贝的值不会被源模块更新（输出 0），ESM 绑定虽然只读但能读到新值（输出 1）。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "multi",
+      "stem": "团队技术评审会上讨论「新项目为什么默认选 ESM」，下列说法中属于 ESM 相对 CommonJS 真实优势的有哪些？",
+      "options": [
+        { "key": "A", "text": "import 语句静态写在顶层、路径是字面量，工具不运行代码就能解析出完整依赖图，因此可以做 tree-shaking" },
+        { "key": "B", "text": "import 可以写在 if 分支里，实现真正的按条件加载" },
+        { "key": "C", "text": "导出的是只读绑定，源模块的值变化会实时同步给导入方" },
+        { "key": "D", "text": "现代浏览器原生支持，<script type=\"module\"> 不经打包也能直接运行" }
+      ],
+      "answer": ["A", "C", "D"],
+      "explanation": "ESM 的三大真实优势：静态分析（支撑依赖图与 tree-shaking）、实时只读绑定、浏览器原生支持；而「import 写进条件分支」恰恰是 ESM 不允许的，那更接近 CJS 的 require 或 ESM 的动态 import()。",
+      "perOption": {
+        "A": "对。顶层 import + 字符串字面量让工具「读文本」即可画依赖图，未使用的导出可在打包时被摇掉（tree-shaking）。",
+        "B": "错。静态 import 必须写在文件最顶层、路径不能是变量；能写在分支里的是 CJS 的 require，或 ESM 的动态 import() 函数（返回 Promise），二者不是一回事。",
+        "C": "对。只读绑定意味着导入方不能重新赋值，但值实时跟随源模块。",
+        "D": "对。ESM 是浏览器语言标准，type=\"module\" 即可原生加载，这是 CJS 做不到的。"
+      }
+    },
+    {
+      "id": "q3",
+      "type": "judge",
+      "stem": "小赵说：「既然 ESM 的 import 导入的名字不能重新赋值，那源模块内部变量变化后，我读到的永远是我导入那一刻的旧值。」这种说法正确吗？",
+      "answer": false,
+      "explanation": "不正确。「只读」约束的是导入方不能给它重新赋值，并不代表值被冻结：ESM 的导入是通向源模块的实时绑定，源模块内部变量改变后，导入方读到的就是新值。真正「读到旧值、之后不变」的是 CommonJS 的值拷贝行为。"
+    }
+  ]
+}

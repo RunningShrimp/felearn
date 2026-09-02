@@ -1,0 +1,2232 @@
+{
+  "meta": {
+    "total": 60,
+    "generatedAt": "2026-09-02",
+    "generator": "knowledge-researcher"
+  },
+  "stages": [
+    {
+      "id": 1,
+      "name": "基础三件套",
+      "desc": "HTML/CSS/JS 三大基石，从语法到核心机制打牢地基",
+      "color": "#4f8ef7"
+    },
+    {
+      "id": 2,
+      "name": "进阶",
+      "desc": "TypeScript、浏览器原理与网络安全的进阶必修课",
+      "color": "#8e6df7"
+    },
+    {
+      "id": 3,
+      "name": "框架双栈",
+      "desc": "Vue3 与 React 双框架体系，学完可独立开发中大型应用",
+      "color": "#42b883"
+    },
+    {
+      "id": 4,
+      "name": "工程化",
+      "desc": "模块化、构建、依赖、版本与规范的工程化能力",
+      "color": "#f5a623"
+    },
+    {
+      "id": 5,
+      "name": "源码解析与手写",
+      "desc": "手写核心库与框架源码导读，从会用迈向懂原理",
+      "color": "#e05263"
+    },
+    {
+      "id": 6,
+      "name": "跨端开发与优化",
+      "desc": "小程序、混合与桌面多端的架构、通信与适配优化",
+      "color": "#12a5a5"
+    },
+    {
+      "id": 7,
+      "name": "性能与质量",
+      "desc": "性能指标、优化实战与测试质量保障体系",
+      "color": "#f2703e"
+    },
+    {
+      "id": 8,
+      "name": "面试冲刺",
+      "desc": "四大领域高频题精讲，把知识转化为答题能力",
+      "color": "#d64550"
+    }
+  ],
+  "topics": [
+    {
+      "id": "s1-html-semantic",
+      "title": "HTML 语义化",
+      "stage": 1,
+      "dir": "stage1/s1-html-semantic",
+      "desc": "认识 HTML 语义化标签体系，能用 header/nav/main/article 等组织结构良好的页面骨架，理解语义对 SEO 与可访问性的意义。",
+      "deps": [],
+      "related": [],
+      "tags": [
+        "html",
+        "语义化",
+        "seo",
+        "可访问性",
+        "入门"
+      ],
+      "anchor": "语义标签是骨架，见名知意利于搜索与读屏",
+      "card_q": "为什么推荐用 <article>/<nav> 而不是到处堆 div？",
+      "card_a": "语义标签自带结构与含义：搜索引擎能更好理解页面权重分布，读屏器可按地标导航；代码可读性和维护性也更高，div+class 只有人看得懂。",
+      "anim": "steps-player",
+      "animIdea": "逐步把一个 div 满天飞的页面重构为语义化结构，高亮每块标签对应的地标角色",
+      "cross": [
+        {
+          "to": "s2-browser-render",
+          "why": "语义化 HTML 是浏览器构建 DOM 树的原料，直接影响解析与渲染"
+        }
+      ],
+      "interview": [
+        "s8-interview-js-css"
+      ],
+      "orderHint": 1
+    },
+    {
+      "id": "s1-css-box-model",
+      "title": "CSS 盒模型",
+      "stage": 1,
+      "dir": "stage1/s1-css-box-model",
+      "desc": "掌握 content/padding/border/margin 构成的盒模型、box-sizing 两种算法，以及 margin 折叠等经典现象，能精确计算元素尺寸。",
+      "deps": [
+        "s1-html-semantic"
+      ],
+      "related": [
+        "s1-position-bfc"
+      ],
+      "tags": [
+        "css",
+        "盒模型",
+        "box-sizing",
+        "布局"
+      ],
+      "anchor": "内容内边距边框外边距，四层套娃缺一不可",
+      "card_q": "盒模型由哪四层组成？box-sizing: border-box 改变了什么？",
+      "card_a": "content/padding/border/margin 四层；border-box 让 width 一路算到 border，改 padding 不再撑大盒子。",
+      "anim": "box-model-lab",
+      "animIdea": "拖动滑块改变 padding/border/box-sizing，实时看到盒子总宽高的分解与合成",
+      "cross": [
+        {
+          "to": "s6-cross-adaptation",
+          "why": "rpx/rem 适配本质上都是在换算盒子的尺寸单位"
+        }
+      ],
+      "interview": [
+        "s8-interview-js-css"
+      ],
+      "orderHint": 2
+    },
+    {
+      "id": "s1-css-cascade",
+      "title": "CSS 选择器与层叠",
+      "stage": 1,
+      "dir": "stage1/s1-css-cascade",
+      "desc": "理解选择器匹配、特异性计算、继承与层叠规则，能预判任意样式冲突的赢家，并会用变量与合理命名减少权重战争。",
+      "deps": [
+        "s1-css-box-model"
+      ],
+      "related": [],
+      "tags": [
+        "css",
+        "选择器",
+        "特异性",
+        "层叠"
+      ],
+      "anchor": "行内胜 ID，ID 压类，同权看先后",
+      "card_q": "!important、行内样式、ID 选择器谁优先级最高？",
+      "card_a": "优先级从低到高大致是：元素选择器 < 类/伪类/属性 < ID < 行内 style，!important 能越过常规权重（但仍受来源与顺序规则约束）；同权重时后写的覆盖先写的。",
+      "anim": "cascade-lab",
+      "animIdea": "对同一元素叠加多条不同来源与权重的规则，动画展示权重比较与最终胜出者",
+      "cross": [
+        {
+          "to": "s3-vue-composition",
+          "why": "Vue scoped 样式靠属性选择器增加权重实现组件隔离"
+        },
+        {
+          "to": "s4-eslint-prettier",
+          "why": "Stylelint 等规范工具会约束选择器写法与权重滥用"
+        }
+      ],
+      "interview": [
+        "s8-interview-js-css"
+      ],
+      "orderHint": 3
+    },
+    {
+      "id": "s1-flex-grid",
+      "title": "Flex 与 Grid 布局",
+      "stage": 1,
+      "dir": "stage1/s1-flex-grid",
+      "desc": "掌握 Flex 一维布局与 Grid 二维布局的核心属性，能独立实现导航栏、圣杯布局、卡片栅格等常见版式。",
+      "deps": [
+        "s1-css-box-model"
+      ],
+      "related": [
+        "s1-position-bfc"
+      ],
+      "tags": [
+        "css",
+        "flex",
+        "grid",
+        "布局"
+      ],
+      "anchor": "主轴侧轴定 Flex，行列网格归 Grid",
+      "card_q": "justify-content 和 align-items 分别控制什么？",
+      "card_a": "Flex 布局中 justify-content 沿主轴分配元素，align-items 控制侧轴对齐；flex-direction 换向后主轴也会变，理解轴的概念就不会记混。",
+      "anim": "flex-lab",
+      "animIdea": "实时调节 flex-direction/justify/align 等属性，看到子元素在容器中的重排效果",
+      "cross": [
+        {
+          "to": "s6-cross-adaptation",
+          "why": "Flex/Grid 是多端响应式适配的布局基石"
+        }
+      ],
+      "interview": [
+        "s8-interview-js-css"
+      ],
+      "orderHint": 4
+    },
+    {
+      "id": "s1-position-bfc",
+      "title": "定位与 BFC",
+      "stage": 1,
+      "dir": "stage1/s1-position-bfc",
+      "desc": "掌握五种定位方式与 BFC 触发条件，能解释并解决外边距折叠、浮动塌陷、绝对定位参照等经典布局问题。",
+      "deps": [
+        "s1-css-box-model",
+        "s1-css-cascade"
+      ],
+      "related": [
+        "s1-flex-grid"
+      ],
+      "tags": [
+        "css",
+        "定位",
+        "bfc",
+        "布局"
+      ],
+      "anchor": "相对原地跑，绝对找最近；BFC 一开，折叠塌陷消",
+      "card_q": "BFC 是什么？怎么触发？能解决什么问题？",
+      "card_a": "BFC 是独立的格式化上下文，内部布局不影响外界；用 overflow:hidden、float、flex 根元素等方式触发；可阻止 margin 折叠、包裹浮动清除塌陷、隔离文字环绕。",
+      "anim": "position-lab",
+      "animIdea": "切换不同 position 值并移动元素，直观看到各定位相对谁偏移、是否脱离文档流",
+      "cross": [
+        {
+          "to": "s2-browser-render",
+          "why": "BFC 决定浏览器布局阶段的排版边界，与重排范围相关"
+        }
+      ],
+      "interview": [
+        "s8-interview-js-css"
+      ],
+      "orderHint": 5
+    },
+    {
+      "id": "s1-css-animation",
+      "title": "CSS 动画",
+      "stage": 1,
+      "dir": "stage1/s1-css-animation",
+      "desc": "掌握 transition 与 animation/keyframes 的用法与区别、性能友好的动画属性选择，理解 transform 合成层加速原理。",
+      "deps": [
+        "s1-css-cascade"
+      ],
+      "related": [
+        "s1-css-box-model"
+      ],
+      "tags": [
+        "css",
+        "动画",
+        "transition",
+        "keyframes",
+        "性能"
+      ],
+      "anchor": "过渡要触发，关键帧自转；transform 上合成层最丝滑",
+      "card_q": "为什么推荐用 transform/opacity 做动画？",
+      "card_a": "它们可由合成器线程处理，不触发布局与绘制，只需合成层重绘，帧率更稳；而改 width/top 等属性会一路引发重排重绘，开销大且易掉帧。",
+      "anim": "css-anim-lab",
+      "animIdea": "并排播放同一动画的 transform 版与 top/width 版，配合帧率仪表对比掉帧情况",
+      "cross": [
+        {
+          "to": "s7-core-web-vitals",
+          "why": "动画是否掉帧直接影响 INP 等核心体验指标"
+        }
+      ],
+      "interview": [
+        "s8-interview-js-css"
+      ],
+      "orderHint": 6
+    },
+    {
+      "id": "s1-js-types",
+      "title": "JS 类型与隐式转换",
+      "stage": 1,
+      "dir": "stage1/s1-js-types",
+      "desc": "掌握七种基本类型与对象类型、typeof/instanceof 判型，重点搞懂 == 隐式转换规则与常见陷阱题。",
+      "deps": [],
+      "related": [
+        "s2-ts-basics"
+      ],
+      "tags": [
+        "javascript",
+        "类型",
+        "隐式转换",
+        "基础"
+      ],
+      "anchor": "类型判断用全等，隐式转换藏大坑",
+      "card_q": "0.1+0.2 为什么不等于 0.3？如何判断？",
+      "card_a": "JS 数字是 IEEE754 双精度浮点，二进制无法精确表示 0.1 和 0.2，相加产生误差；可用 Number.EPSILON 比较误差或 toFixed 处理展示。",
+      "anim": "type-coerce-lab",
+      "animIdea": "输入任意表达式，实时演示隐式转换的每一步规则与结果",
+      "cross": [
+        {
+          "to": "s2-ts-basics",
+          "why": "JS 动态类型的痛点正是 TypeScript 静态类型要解决的问题"
+        }
+      ],
+      "interview": [
+        "s8-interview-js-css"
+      ],
+      "orderHint": 7
+    },
+    {
+      "id": "s1-js-scope-closure",
+      "title": "作用域与闭包",
+      "stage": 1,
+      "dir": "stage1/s1-js-scope-closure",
+      "desc": "理解词法作用域、作用域链与变量提升，掌握闭包的形成原理、典型应用（私有变量/柯里化）与内存陷阱。",
+      "deps": [
+        "s1-js-types"
+      ],
+      "related": [
+        "s1-js-this",
+        "s1-js-event-loop"
+      ],
+      "tags": [
+        "javascript",
+        "作用域",
+        "闭包",
+        "内存"
+      ],
+      "anchor": "函数记住出生地，闭包就是带状态",
+      "card_q": "闭包是什么？举一个应用和一个风险。",
+      "card_a": "闭包是函数与其词法作用域的组合：内层函数引用外层变量，即使外层已返回仍可访问。应用如计数器、防抖中的私有状态；风险是被引用的变量无法回收，滥用可能内存泄漏。",
+      "anim": "scope-chain-viz",
+      "animIdea": "动画展示函数嵌套调用时作用域链的逐层查找与闭包变量的保留过程",
+      "cross": [
+        {
+          "to": "s3-react-hooks",
+          "why": "Hooks 的 stale closure 陷阱根源就是闭包捕获旧值"
+        }
+      ],
+      "interview": [
+        "s8-interview-js-css"
+      ],
+      "orderHint": 8
+    },
+    {
+      "id": "s1-js-prototype",
+      "title": "原型链",
+      "stage": 1,
+      "dir": "stage1/s1-js-prototype",
+      "desc": "搞懂 __proto__ 与 prototype、属性查找规则、constructor 与继承的演进（原型链→构造函数→组合→class）。",
+      "deps": [
+        "s1-js-types"
+      ],
+      "related": [
+        "s1-js-this"
+      ],
+      "tags": [
+        "javascript",
+        "原型链",
+        "继承",
+        "面向对象"
+      ],
+      "anchor": "实例找属性顺藤摸瓜，摸到 Object.prototype 才罢休",
+      "card_q": "new 一个函数时发生了什么？",
+      "card_a": "四步：创建空对象并把它的 __proto__ 指向构造函数的 prototype；把 this 绑定为新对象执行函数；若函数返回对象则用返回值，否则返回新对象。",
+      "anim": "proto-chain-viz",
+      "animIdea": "点击实例属性触发沿原型链逐层查找的动画，高亮每一步命中或未命中",
+      "cross": [
+        {
+          "to": "s3-react-jsx-vdom",
+          "why": "class 组件与 createElement 创建的元素对象都建立在原型机制上"
+        }
+      ],
+      "interview": [
+        "s8-interview-js-css"
+      ],
+      "orderHint": 9
+    },
+    {
+      "id": "s1-js-this",
+      "title": "this 的指向规则",
+      "stage": 1,
+      "dir": "stage1/s1-js-this",
+      "desc": "掌握 this 的四条绑定规则（默认/隐式/显式/new）与优先级，理解箭头函数词法 this，能预判嵌套与回调场景的指向。",
+      "deps": [
+        "s1-js-scope-closure",
+        "s1-js-prototype"
+      ],
+      "related": [],
+      "tags": [
+        "javascript",
+        "this",
+        "箭头函数",
+        "绑定"
+      ],
+      "anchor": "new 显隐默认排优先，箭头函数看外层",
+      "card_q": "箭头函数的 this 由什么决定？",
+      "card_a": "由定义处外层作用域的 this 决定，词法绑定且不可被 call/apply/bind 改变；普通函数由调用方式决定，遵循默认/隐式/显式/new 的优先级。",
+      "anim": "this-binding-viz",
+      "animIdea": "同一函数用不同调用方式触发，动画展示四种绑定规则的判定路径与 this 值",
+      "cross": [
+        {
+          "to": "s3-vue-composition",
+          "why": "组合式 API 用 setup 取代 options 里的 this，回避了 this 混乱"
+        }
+      ],
+      "interview": [
+        "s8-interview-js-css"
+      ],
+      "orderHint": 10
+    },
+    {
+      "id": "s1-js-event-loop",
+      "title": "异步与事件循环",
+      "stage": 1,
+      "dir": "stage1/s1-js-event-loop",
+      "desc": "理解调用栈、宏任务/微任务队列与事件循环一轮的执行顺序，能手推 Promise/setTimeout 混合代码的输出。",
+      "deps": [
+        "s1-js-scope-closure"
+      ],
+      "related": [
+        "s5-handwrite-promise"
+      ],
+      "tags": [
+        "javascript",
+        "事件循环",
+        "宏任务",
+        "微任务",
+        "异步"
+      ],
+      "anchor": "同步让路微任务，一轮宏任务查一次微队列",
+      "card_q": "setTimeout(fn,0) 和 Promise.then 谁先执行？",
+      "card_a": "Promise.then 是微任务，当前同步代码执行完后立即清空微任务队列；setTimeout 是宏任务要等下一轮，所以 then 先执行，即使延时为 0。",
+      "anim": "event-loop-sim",
+      "animIdea": "代码逐行入栈执行，宏微任务分队列入座，一轮结束后按序清空队列的动画",
+      "cross": [
+        {
+          "to": "s3-vue-reactivity",
+          "why": "Vue nextTick 基于微任务，保证 DOM 更新后回调"
+        },
+        {
+          "to": "s5-react-scheduler-source",
+          "why": "React 时间切片调度正是把大任务拆回事件循环"
+        }
+      ],
+      "interview": [
+        "s8-interview-js-css",
+        "s8-interview-cross-perf"
+      ],
+      "orderHint": 11
+    },
+    {
+      "id": "s1-js-es6",
+      "title": "ES6+ 核心新特性",
+      "stage": 1,
+      "dir": "stage1/s1-js-es6",
+      "desc": "系统掌握 let/const、箭头函数、解构、展开、模板字符串、Promise、class、模块等 ES6+ 高频特性及其使用场景。",
+      "deps": [
+        "s1-js-types",
+        "s1-js-scope-closure"
+      ],
+      "related": [
+        "s4-esm-cjs"
+      ],
+      "tags": [
+        "javascript",
+        "es6",
+        "语法糖",
+        "现代js"
+      ],
+      "anchor": "let 块级箭头稳，解构展开少代码",
+      "card_q": "let/const 与 var 的核心区别？",
+      "card_a": "let/const 有块级作用域且存在暂时性死区，声明前访问直接报错；var 是函数作用域且变量提升后可访问到 undefined；const 声明后引用不可再绑定。",
+      "anim": "steps-player",
+      "animIdea": "用步骤播放器逐一展示新旧语法对照改写，突出每项特性解决的痛点",
+      "cross": [
+        {
+          "to": "s4-esm-cjs",
+          "why": "ES Module 是 ES6 模块标准，也是现代打包体系的地基"
+        }
+      ],
+      "interview": [
+        "s8-interview-js-css"
+      ],
+      "orderHint": 12
+    },
+    {
+      "id": "s2-ts-basics",
+      "title": "TypeScript 类型系统基础",
+      "stage": 2,
+      "dir": "stage2/s2-ts-basics",
+      "desc": "掌握类型注解、接口/类型别名、联合与交叉类型、字面量类型与类型收窄，能为普通 JS 项目补齐静态类型。",
+      "deps": [
+        "s1-js-types",
+        "s1-js-es6"
+      ],
+      "related": [
+        "s2-ts-generics"
+      ],
+      "tags": [
+        "typescript",
+        "类型系统",
+        "interface",
+        "收窄"
+      ],
+      "anchor": "先注解后收窄，类型即文档",
+      "card_q": "interface 和 type 有什么区别？",
+      "card_a": "两者都能描述对象结构；interface 可声明合并、可被 extends，type 支持联合/交叉/条件等类型运算。日常对象用 interface，需要类型运算时用 type。",
+      "anim": "steps-player",
+      "animIdea": "演示同一段 JS 逐步添加类型注解，编辑器实时报错与补全的对比效果",
+      "cross": [
+        {
+          "to": "s3-react-state",
+          "why": "Redux/Zustand 的 state 与 action 都依赖类型定义保证安全"
+        }
+      ],
+      "interview": [
+        "s8-interview-engineering"
+      ],
+      "orderHint": 1
+    },
+    {
+      "id": "s2-ts-generics",
+      "title": "TypeScript 泛型",
+      "stage": 2,
+      "dir": "stage2/s2-ts-generics",
+      "desc": "理解泛型函数、泛型接口、泛型约束 extends 与默认值，能写出可复用的类型安全工具函数。",
+      "deps": [
+        "s2-ts-basics"
+      ],
+      "related": [
+        "s2-ts-utility-types",
+        "s1-js-es6"
+      ],
+      "tags": [
+        "typescript",
+        "泛型",
+        "复用",
+        "类型安全"
+      ],
+      "anchor": "类型当参数传，extends 加约束",
+      "card_q": "泛型解决了什么问题？",
+      "card_a": "让同一逻辑适配多种类型而不丢类型信息：用 any 会放弃检查，用联合类型要穷举；泛型把类型变成参数，调用时自动推导，兼得复用与安全。",
+      "anim": "steps-player",
+      "animIdea": "把 identity 函数从 any 版逐步升级为泛型版，展示类型推导与报错提示的变化",
+      "cross": [
+        {
+          "to": "s3-vue-composition",
+          "why": "ref<T>/defineProps<T> 等组合式 API 大量使用泛型推导"
+        }
+      ],
+      "interview": [
+        "s8-interview-engineering"
+      ],
+      "orderHint": 2
+    },
+    {
+      "id": "s2-ts-utility-types",
+      "title": "TypeScript 工具类型",
+      "stage": 2,
+      "dir": "stage2/s2-ts-utility-types",
+      "desc": "掌握 Partial/Pick/Omit/Record/ReturnType 等内置工具类型的原理（映射类型+keyof+条件类型），能自定义工具类型。",
+      "deps": [
+        "s2-ts-generics"
+      ],
+      "related": [
+        "s2-ts-basics"
+      ],
+      "tags": [
+        "typescript",
+        "工具类型",
+        "映射类型",
+        "条件类型"
+      ],
+      "anchor": "keyof 取键映射变，条件 infer 再推导",
+      "card_q": "Partial<T> 是如何实现的？",
+      "card_a": "用映射类型遍历 T 的所有键：type Partial<T> = { [K in keyof T]?: T[K] }，keyof 取键联合，in 遍历映射，? 变可选。",
+      "anim": "steps-player",
+      "animIdea": "逐步拆解 Partial/Pick 的实现，输入示例类型观察输出类型的形态变化",
+      "cross": [
+        {
+          "to": "s3-pinia",
+          "why": "defineStore 的 state/getters 类型常用工具类型从源类型派生"
+        }
+      ],
+      "interview": [
+        "s8-interview-engineering"
+      ],
+      "orderHint": 3
+    },
+    {
+      "id": "s2-browser-render",
+      "title": "浏览器渲染原理与重排重绘",
+      "stage": 2,
+      "dir": "stage2/s2-browser-render",
+      "desc": "掌握从 URL 到像素的完整渲染管线：解析构建 DOM/CSSOM、样式、布局、绘制、合成，理解重排重绘的触发与规避。",
+      "deps": [
+        "s1-html-semantic",
+        "s1-position-bfc"
+      ],
+      "related": [
+        "s7-first-screen"
+      ],
+      "tags": [
+        "浏览器",
+        "渲染原理",
+        "重排",
+        "重绘",
+        "合成"
+      ],
+      "anchor": "DOM 样式再布局，能合成时不动重排",
+      "card_q": "什么操作会触发重排？如何减少？",
+      "card_a": "改样式后立刻读 offsetTop 等布局属性，会强制浏览器同步重排；读写分离、批量读取可避免。display:none 不进渲染树，visibility:hidden 进但不占布局。",
+      "anim": "render-pipeline",
+      "animIdea": "演示一次样式修改在解析/样式/布局/绘制/合成各阶段的传播，高亮重排与重绘范围",
+      "cross": [
+        {
+          "to": "s7-first-screen",
+          "why": "首屏优化本质是压缩这条渲染管线的耗时"
+        },
+        {
+          "to": "s7-core-web-vitals",
+          "why": "LCP/CLS/INP 每个指标都对应管线中的某段耗时"
+        }
+      ],
+      "interview": [
+        "s8-interview-engineering",
+        "s8-interview-cross-perf"
+      ],
+      "orderHint": 4
+    },
+    {
+      "id": "s2-http-cache",
+      "title": "HTTP/HTTPS 与缓存",
+      "stage": 2,
+      "dir": "stage2/s2-http-cache",
+      "desc": "掌握 HTTP 方法/状态码、HTTPS 握手，重点吃透强缓存与协商缓存头的工作机制，能设计合理的缓存策略。",
+      "deps": [],
+      "related": [
+        "s2-cors",
+        "s7-lazyload-codesplit"
+      ],
+      "tags": [
+        "http",
+        "https",
+        "缓存",
+        "强缓存",
+        "协商缓存"
+      ],
+      "anchor": "强缓存不问询，协商缓存对指纹",
+      "card_q": "强缓存和协商缓存的区别？",
+      "card_a": "强缓存靠 Cache-Control/Expires 本地直接命中、不发请求；过期后走协商缓存，带 If-None-Match/If-Modified-Since 问服务器，未变返回 304 用本地，变了返回 200 新资源。",
+      "anim": "http-cache-flow",
+      "animIdea": "请求从浏览器发出，动画沿强缓存命中/过期→协商→304/200 的分支流转",
+      "cross": [
+        {
+          "to": "s7-lazyload-codesplit",
+          "why": "代码分割产物靠内容 hash 与强缓存实现长效复用"
+        },
+        {
+          "to": "s7-first-screen",
+          "why": "缓存策略直接决定二次访问的首屏速度"
+        }
+      ],
+      "interview": [
+        "s8-interview-engineering"
+      ],
+      "orderHint": 5
+    },
+    {
+      "id": "s2-cors",
+      "title": "跨域与同源策略",
+      "stage": 2,
+      "dir": "stage2/s2-cors",
+      "desc": "理解同源策略的边界与 CORS 完整流程：简单请求/预检、常用响应头、cookie 凭证，以及开发期代理方案。",
+      "deps": [
+        "s2-http-cache"
+      ],
+      "related": [
+        "s2-security-xss-csrf"
+      ],
+      "tags": [
+        "跨域",
+        "cors",
+        "同源策略",
+        "预检"
+      ],
+      "anchor": "非简单先 OPTIONS，服务端点头才放行",
+      "card_q": "什么请求会触发预检？",
+      "card_a": "非简单请求会先发 OPTIONS 预检：如 PUT/DELETE 方法、Content-Type 为 application/json、携带自定义头；服务器返回 Access-Control-Allow-* 系列头许可后才会发真实请求。",
+      "anim": "steps-player",
+      "animIdea": "演示浏览器发送复杂请求时 OPTIONS 预检与真实请求的先后时序与响应头判定",
+      "cross": [
+        {
+          "to": "s6-hybrid-webview",
+          "why": "WebView 里的 H5 同样面临跨域，需由原生容器或网关配合解决"
+        }
+      ],
+      "interview": [
+        "s8-interview-engineering"
+      ],
+      "orderHint": 6
+    },
+    {
+      "id": "s2-security-xss-csrf",
+      "title": "XSS/CSRF 安全基础",
+      "stage": 2,
+      "dir": "stage2/s2-security-xss-csrf",
+      "desc": "掌握 XSS 与 CSRF 的攻击原理、分类与防御组合拳（转义/CSP/Token/SameSite），建立前端安全直觉。",
+      "deps": [
+        "s2-http-cache",
+        "s2-cors"
+      ],
+      "related": [
+        "s6-hybrid-webview"
+      ],
+      "tags": [
+        "安全",
+        "xss",
+        "csrf",
+        "csp"
+      ],
+      "anchor": "XSS 注入转义拦，CSRF 伪造 Token 防",
+      "card_q": "CSRF 为什么能得手？前端如何防？",
+      "card_a": "浏览器自动携带 cookie 使伪造请求看起来合法；防御：服务端校验 CSRF Token、SameSite=Lax/Strict 限制跨站 cookie、校验 Origin/Referer，敏感操作二次验证。",
+      "anim": "steps-player",
+      "animIdea": "演示攻击脚本注入页面到 cookie 被窃取/请求被伪造的完整链路，再逐层加上防御",
+      "cross": [
+        {
+          "to": "s6-hybrid-webview",
+          "why": "WebView 加载不可信页面时注入风险更高，需原生层加固"
+        }
+      ],
+      "interview": [
+        "s8-interview-engineering"
+      ],
+      "orderHint": 7
+    },
+    {
+      "id": "s3-vue-composition",
+      "title": "Vue3 组合式 API",
+      "stage": 3,
+      "dir": "stage3/s3-vue-composition",
+      "desc": "掌握 setup、ref/reactive、computed/watch 及组合式函数抽取，能组织可复用的逻辑单元。",
+      "deps": [
+        "s1-js-es6",
+        "s1-js-this"
+      ],
+      "related": [
+        "s3-vue-reactivity"
+      ],
+      "tags": [
+        "vue",
+        "组合式api",
+        "setup",
+        "ref"
+      ],
+      "anchor": "setup 打头阵，ref 解包响应跟",
+      "card_q": "ref 和 reactive 怎么选？",
+      "card_a": "ref 可包装基本类型且整体替换赋值方便，模板自动解包；reactive 适合对象集合但要警惕解构后失去响应式；组合式函数对外推荐统一用 ref。",
+      "anim": "steps-player",
+      "animIdea": "把 Options API 组件重构成组合式写法，逐步抽取 useXxx 组合函数",
+      "cross": [
+        {
+          "to": "s6-taro-uniapp",
+          "why": "Taro/uni-app 复用 Vue 组合式语法实现一套代码多端运行"
+        }
+      ],
+      "interview": [
+        "s8-interview-frameworks"
+      ],
+      "orderHint": 1
+    },
+    {
+      "id": "s3-vue-reactivity",
+      "title": "Vue3 响应式系统（使用层）",
+      "stage": 3,
+      "dir": "stage3/s3-vue-reactivity",
+      "desc": "从使用层掌握 Vue3 响应式：依赖收集与触发更新的表现、shallowRef/triggerRef、watch 与 watchEffect 的差异、nextTick 时机。",
+      "deps": [
+        "s3-vue-composition",
+        "s1-js-event-loop"
+      ],
+      "related": [
+        "s5-vue3-reactivity-source",
+        "s3-pinia"
+      ],
+      "tags": [
+        "vue",
+        "响应式",
+        "watch",
+        "nexttick"
+      ],
+      "anchor": "数据变触发更新，nextTick 等 DOM",
+      "card_q": "修改响应式数据后为什么拿不到最新 DOM？",
+      "card_a": "Vue 的 DOM 更新是异步批处理的：修改数据只标记待更新，真实渲染在微任务中执行；需要最新 DOM 时用 nextTick 包裹回调。",
+      "anim": "reactivity-viz",
+      "animIdea": "点击修改数据，动画沿 依赖收集→触发副作用→批处理更新→nextTick 的时间线推进",
+      "cross": [
+        {
+          "to": "s5-mini-vue-reactivity",
+          "why": "亲手实现 effect/ref 能彻底看穿使用层背后的依赖收集机制"
+        }
+      ],
+      "interview": [
+        "s8-interview-frameworks"
+      ],
+      "orderHint": 2
+    },
+    {
+      "id": "s3-vue-communication",
+      "title": "Vue 组件通信",
+      "stage": 3,
+      "dir": "stage3/s3-vue-communication",
+      "desc": "掌握 props/emit、v-model、provide/inject、模板引用与状态库等组件通信全家桶及各自适用层级。",
+      "deps": [
+        "s3-vue-composition"
+      ],
+      "related": [
+        "s3-pinia"
+      ],
+      "tags": [
+        "vue",
+        "组件通信",
+        "props",
+        "provide"
+      ],
+      "anchor": "父子 props 下 emit 上，跨层 provide 注",
+      "card_q": "跨多层组件传递数据有哪些方案？",
+      "card_a": "祖先用 provide/inject 注入（适合组件库/主题）；全局共享用 Pinia；也可用事件总线（慎用难追踪）；props 逐层透传仅在层级浅时可接受。",
+      "anim": "steps-player",
+      "animIdea": "在一棵组件树上演示不同通信方式的数据流向与适用距离高亮",
+      "cross": [
+        {
+          "to": "s6-miniprogram",
+          "why": "对照小程序 setData/自定义组件通信模型，理解框架封装了什么"
+        }
+      ],
+      "interview": [
+        "s8-interview-frameworks"
+      ],
+      "orderHint": 3
+    },
+    {
+      "id": "s3-vue-router",
+      "title": "Vue Router",
+      "stage": 3,
+      "dir": "stage3/s3-vue-router",
+      "desc": "掌握路由配置、动态路由、嵌套路由、导航守卫与两种路由模式原理，能实现权限路由与页面间传参。",
+      "deps": [
+        "s3-vue-composition"
+      ],
+      "related": [
+        "s3-react-router"
+      ],
+      "tags": [
+        "vue",
+        "路由",
+        "守卫",
+        "spa"
+      ],
+      "anchor": "hash 改锚点，history 靠服务端兜底",
+      "card_q": "hash 与 history 模式的区别？",
+      "card_a": "hash 基于 # 后内容变化、不发起请求、兼容好但 URL 带 #；history 用 pushState 改 URL 更美观，但刷新需服务端把所有路径回退到 index.html，否则 404。",
+      "anim": "steps-player",
+      "animIdea": "演示 URL 变化→路由匹配→守卫拦截→组件挂载的全流程",
+      "cross": [
+        {
+          "to": "s7-lazyload-codesplit",
+          "why": "路由懒加载按需加载页面 chunk，是首屏优化的标配手段"
+        }
+      ],
+      "interview": [
+        "s8-interview-frameworks"
+      ],
+      "orderHint": 4
+    },
+    {
+      "id": "s3-pinia",
+      "title": "Pinia 状态管理",
+      "stage": 3,
+      "dir": "stage3/s3-pinia",
+      "desc": "掌握 Pinia 的 store/state/getter/action、组合式 store 写法、插件与持久化，理解它与响应式系统的关系。",
+      "deps": [
+        "s3-vue-reactivity",
+        "s3-vue-communication"
+      ],
+      "related": [
+        "s3-react-state"
+      ],
+      "tags": [
+        "vue",
+        "pinia",
+        "状态管理",
+        "store"
+      ],
+      "anchor": "defineStore 一处定义，多组件共享响应",
+      "card_q": "Pinia 为什么可以没有 mutation？",
+      "card_a": "Pinia 基于 Proxy 响应式，直接改 state 就能触发更新且 DevTools 可追踪；mutation 是 Vuex 为严格模式与日志设的约束，Pinia 用 action 承载异步与业务逻辑更简洁。",
+      "anim": "reactivity-viz",
+      "animIdea": "多组件订阅同一 store，动画展示 action 改 state 后所有订阅组件同步更新",
+      "cross": [
+        {
+          "to": "s5-vue3-reactivity-source",
+          "why": "Pinia 的响应式内核正是 effect 作用域管理的实战应用"
+        }
+      ],
+      "interview": [
+        "s8-interview-frameworks"
+      ],
+      "orderHint": 5
+    },
+    {
+      "id": "s3-react-jsx-vdom",
+      "title": "React JSX 与虚拟 DOM",
+      "stage": 3,
+      "dir": "stage3/s3-react-jsx-vdom",
+      "desc": "理解 JSX 编译产物、createElement 与虚拟 DOM 结构，掌握 diff 策略（同层比较/key 的作用）与渲染流程。",
+      "deps": [
+        "s1-js-es6",
+        "s1-js-prototype"
+      ],
+      "related": [
+        "s3-react-hooks",
+        "s5-mini-vue-vdom-diff"
+      ],
+      "tags": [
+        "react",
+        "jsx",
+        "虚拟dom",
+        "diff"
+      ],
+      "anchor": "同层先比 key 与类型，diff 完成再提交",
+      "card_q": "列表渲染为什么需要 key？用 index 会怎样？",
+      "card_a": "key 帮 diff 算法识别同层节点的身份以复用；用 index 时插入删除会导致后续项 key 错位，引发不必要的更新甚至状态错乱（如输入框内容串位）。",
+      "anim": "vd-diff-viz",
+      "animIdea": "左右两棵 vdom 树做 diff，动画标记比较路径与被打补丁的节点",
+      "cross": [
+        {
+          "to": "s5-mini-vue-vdom-diff",
+          "why": "Vue 与 React 的 diff 同源同层策略，对照实现更易贯通"
+        },
+        {
+          "to": "s5-mini-react-fiber",
+          "why": "vdom 是 Fiber 的输入，理解 diff 才能理解提交阶段"
+        }
+      ],
+      "interview": [
+        "s8-interview-frameworks"
+      ],
+      "orderHint": 6
+    },
+    {
+      "id": "s3-react-hooks",
+      "title": "React Hooks 体系",
+      "stage": 3,
+      "dir": "stage3/s3-react-hooks",
+      "desc": "系统掌握 useState/useEffect/useRef/useMemo/useCallback 及自定义 Hooks，理解依赖数组语义与常见陷阱。",
+      "deps": [
+        "s3-react-jsx-vdom",
+        "s1-js-scope-closure"
+      ],
+      "related": [
+        "s5-react-hooks-source"
+      ],
+      "tags": [
+        "react",
+        "hooks",
+        "useeffect",
+        "自定义hook"
+      ],
+      "anchor": "依赖数组定时机，闭包旧值要当心",
+      "card_q": "useEffect 依赖数组为空意味着什么？",
+      "card_a": "仅在组件挂载后执行一次、卸载时执行清理，类似'只订阅一次'；但闭包会捕获首帧的 props/state，需要最新值时应正确声明依赖或用 ref。",
+      "anim": "steps-player",
+      "animIdea": "演示组件生命周期轴上多个 useEffect 的触发/清理时序与依赖变化重跑",
+      "cross": [
+        {
+          "to": "s5-react-hooks-source",
+          "why": "了解 Hooks 链表实现后，'为什么不能写在 if 里'一目了然"
+        }
+      ],
+      "interview": [
+        "s8-interview-frameworks"
+      ],
+      "orderHint": 7
+    },
+    {
+      "id": "s3-react-state",
+      "title": "React 状态管理（Redux/Zustand）",
+      "stage": 3,
+      "dir": "stage3/s3-react-state",
+      "desc": "掌握 Redux 单向数据流与 Zustand 轻量方案，理解 store 设计、不可变更新与中间件（异步/持久化）。",
+      "deps": [
+        "s3-react-hooks"
+      ],
+      "related": [
+        "s3-pinia",
+        "s5-handwrite-deep-clone"
+      ],
+      "tags": [
+        "react",
+        "redux",
+        "zustand",
+        "状态管理"
+      ],
+      "anchor": "单向流 dispatch 派，reducer 纯函数换新态",
+      "card_q": "为什么 Redux 要求 reducer 是纯函数且不可变更新？",
+      "card_a": "纯函数保证同输入同输出、可测试可回放（时间旅行）；不可变更新让新旧状态引用不同，便于浅比较判断是否变化、避免隐式副作用。",
+      "anim": "steps-player",
+      "animIdea": "动画演示 dispatch→middleware→reducer→视图更新的单向数据流闭环",
+      "cross": [
+        {
+          "to": "s5-handwrite-deep-clone",
+          "why": "不可变更新的浅拷贝/深拷贝技巧在手写深拷贝中系统训练"
+        }
+      ],
+      "interview": [
+        "s8-interview-frameworks"
+      ],
+      "orderHint": 8
+    },
+    {
+      "id": "s3-react-router",
+      "title": "React Router",
+      "stage": 3,
+      "dir": "stage3/s3-react-router",
+      "desc": "掌握 React Router 的路由声明、嵌套与动态路由、loader/action 数据流与导航守卫替代方案。",
+      "deps": [
+        "s3-react-jsx-vdom"
+      ],
+      "related": [
+        "s3-vue-router"
+      ],
+      "tags": [
+        "react",
+        "路由",
+        "嵌套路由",
+        "spa"
+      ],
+      "anchor": "路径即组件，嵌套路由 Outlet 承接",
+      "card_q": "React Router 中如何做路由守卫？",
+      "card_a": "没有 Vue 式全局守卫，惯用包装组件：渲染前校验权限，不满足则 Navigate 重定向；也可集中配置 loader 在进入路由前做数据与权限校验。",
+      "anim": "steps-player",
+      "animIdea": "演示 URL 匹配路由表→守卫校验→渲染 Outlet 的流程与重定向回退",
+      "cross": [
+        {
+          "to": "s7-lazyload-codesplit",
+          "why": "React.lazy 配合路由实现页面级代码分割"
+        }
+      ],
+      "interview": [
+        "s8-interview-frameworks"
+      ],
+      "orderHint": 9
+    },
+    {
+      "id": "s4-esm-cjs",
+      "title": "ES Module 与 CommonJS",
+      "stage": 4,
+      "dir": "stage4/s4-esm-cjs",
+      "desc": "掌握 ES Module 与 CommonJS 的语法、加载机制差异（静态 vs 运行时、值拷贝 vs 绑定）与互操作场景。",
+      "deps": [
+        "s1-js-es6"
+      ],
+      "related": [
+        "s4-vite",
+        "s5-mini-bundler"
+      ],
+      "tags": [
+        "模块化",
+        "esm",
+        "commonjs",
+        "打包"
+      ],
+      "anchor": "CJS 运行时拷贝值，ESM 静态绑引用",
+      "card_q": "ESM 与 CommonJS 的核心区别？",
+      "card_a": "CJS 运行时加载、导出值拷贝、可动态 require；ESM 编译期静态分析、导出只读绑定（值实时同步）、支持 tree-shaking，是浏览器原生模块标准。",
+      "anim": "bundler-flow",
+      "animIdea": "对比两种模块的导入导出在加载时序中的差异动画",
+      "cross": [
+        {
+          "to": "s5-mini-bundler",
+          "why": "手写打包器正是从解析 ESM 静态依赖开始的"
+        }
+      ],
+      "interview": [
+        "s8-interview-engineering"
+      ],
+      "orderHint": 1
+    },
+    {
+      "id": "s4-npm-pnpm",
+      "title": "npm 与 pnpm 依赖管理",
+      "stage": 4,
+      "dir": "stage4/s4-npm-pnpm",
+      "desc": "掌握 package.json/lockfile/语义化版本、依赖提升与幽灵依赖问题，理解 pnpm 硬链接+符号链接的结构优势。",
+      "deps": [
+        "s4-esm-cjs"
+      ],
+      "related": [
+        "s4-vite"
+      ],
+      "tags": [
+        "npm",
+        "pnpm",
+        "依赖管理",
+        "语义化版本"
+      ],
+      "anchor": "pnpm 链接省磁盘，幽灵依赖无处躲",
+      "card_q": "pnpm 为什么快且省空间？解决了什么问题？",
+      "card_a": "全局 store 硬链接复用包文件，项目内符号链接组织结构；嵌套结构让代码只能访问直接声明的依赖，根治 npm 扁平化的幽灵依赖与多版本重复安装。",
+      "anim": "steps-player",
+      "animIdea": "并排演示 npm 扁平 node_modules 与 pnpm 链接结构的目录树生成过程",
+      "cross": [
+        {
+          "to": "s5-mini-bundler",
+          "why": "依赖解析算法是打包器与包管理器共用的核心逻辑"
+        }
+      ],
+      "interview": [
+        "s8-interview-engineering"
+      ],
+      "orderHint": 2
+    },
+    {
+      "id": "s4-vite",
+      "title": "Vite 原理与配置",
+      "stage": 4,
+      "dir": "stage4/s4-vite",
+      "desc": "理解 Vite 基于 ESM 的 dev 即时启动与 esbuild 预构建、生产 Rollup 打包，掌握常用配置与环境变量。",
+      "deps": [
+        "s4-esm-cjs",
+        "s4-npm-pnpm"
+      ],
+      "related": [
+        "s5-mini-bundler",
+        "s7-lazyload-codesplit"
+      ],
+      "tags": [
+        "vite",
+        "构建",
+        "esbuild",
+        "rollup"
+      ],
+      "anchor": "开发按需 ESM，生产 Rollup 收官",
+      "card_q": "Vite 为什么冷启动比 webpack 快？",
+      "card_a": "dev 不打包全量 bundle：esbuild 预构建依赖，源码按浏览器 ESM 请求按需编译返回，改文件只需失效单模块 HMR；webpack 则需先把整棵依赖图打包完。",
+      "anim": "bundler-flow",
+      "animIdea": "对比 webpack 全量打包与 Vite 按需编译的请求/构建时序动画",
+      "cross": [
+        {
+          "to": "s7-lazyload-codesplit",
+          "why": "Rollup 的 chunk 分割策略直接决定线上加载包体积"
+        }
+      ],
+      "interview": [
+        "s8-interview-engineering"
+      ],
+      "orderHint": 3
+    },
+    {
+      "id": "s4-git",
+      "title": "Git 工作流",
+      "stage": 4,
+      "dir": "stage4/s4-git",
+      "desc": "掌握核心操作（branch/merge/rebase/冲突处理）、常用撤销手段与团队分支模型，养成规范提交习惯。",
+      "deps": [],
+      "related": [
+        "s7-unit-test"
+      ],
+      "tags": [
+        "git",
+        "分支",
+        "rebase",
+        "工作流"
+      ],
+      "anchor": "rebase 线性美，merge 保真实",
+      "card_q": "merge 与 rebase 的区别与选用？",
+      "card_a": "merge 保留分叉历史产生合并提交，安全但历史交错；rebase 把提交搬到目标分支顶部形成线性历史，整洁但改写了提交；公共分支禁止 rebase 以免打乱协作者。",
+      "anim": "steps-player",
+      "animIdea": "提交图上动画演示分支、合并、变基后节点与指针的变化",
+      "cross": [
+        {
+          "to": "s7-unit-test",
+          "why": "提交钩子与 CI 流水线把 lint/测试挡在合入之前"
+        }
+      ],
+      "interview": [
+        "s8-interview-engineering"
+      ],
+      "orderHint": 4
+    },
+    {
+      "id": "s4-eslint-prettier",
+      "title": "ESLint 与 Prettier 代码规范",
+      "stage": 4,
+      "dir": "stage4/s4-eslint-prettier",
+      "desc": "掌握 ESLint 代码质量检查与 Prettier 格式化的分工配置、与编辑器/husky 的集成，落地团队规范。",
+      "deps": [
+        "s4-npm-pnpm"
+      ],
+      "related": [
+        "s2-security-xss-csrf"
+      ],
+      "tags": [
+        "eslint",
+        "prettier",
+        "代码规范",
+        "lint"
+      ],
+      "anchor": "ESLint 管质量，Prettier 管长相",
+      "card_q": "ESLint 和 Prettier 为什么要配合使用？",
+      "card_a": "ESLint 侧重代码质量规则（未用变量/错误逻辑）兼有格式规则，Prettier 专注统一格式化；关闭两者重叠的格式规则、配合 lint-staged 只处理改动文件，效率与规范兼得。",
+      "anim": "steps-player",
+      "animIdea": "演示一段凌乱代码经 lint 修复与格式化前后的 diff 与错误面板变化",
+      "cross": [
+        {
+          "to": "s2-security-xss-csrf",
+          "why": "no-eval 等安全 lint 规则是防注入的第一道闸门"
+        }
+      ],
+      "interview": [
+        "s8-interview-engineering"
+      ],
+      "orderHint": 5
+    },
+    {
+      "id": "s5-handwrite-promise",
+      "title": "手写 Promise/A+",
+      "stage": 5,
+      "dir": "stage5/s5-handwrite-promise",
+      "desc": "按 Promises/A+ 规范手写 Promise：状态机、then 链与值穿透、异步解析与错误冒泡，配测试用例验证。",
+      "deps": [
+        "s1-js-event-loop"
+      ],
+      "related": [
+        "s1-js-es6"
+      ],
+      "tags": [
+        "手写",
+        "promise",
+        "异步",
+        "源码级"
+      ],
+      "anchor": "三态一去不回头，then 返回新 Promise",
+      "card_q": "手写 Promise 中 then 为什么要返回新的 Promise？",
+      "card_a": "为了支持链式调用：then 回调的返回值决定新 Promise 的状态，从而把异步步骤串联起来；同时实现值穿透与错误沿链冒泡到最近的 catch。",
+      "anim": "promise-machine",
+      "animIdea": "状态机动画：pending→fulfilled/rejected 的迁移与 then 链逐环执行的时序",
+      "cross": [
+        {
+          "to": "s3-vue-reactivity",
+          "why": "nextTick 返回 Promise，理解其链式异步语义的基础"
+        }
+      ],
+      "interview": [
+        "s8-interview-js-css"
+      ],
+      "orderHint": 1
+    },
+    {
+      "id": "s5-handwrite-call-apply-bind",
+      "title": "手写 call/apply/bind",
+      "stage": 5,
+      "dir": "stage5/s5-handwrite-call-apply-bind",
+      "desc": "手写实现 call/apply/bind：处理 this 绑定、参数收集、new 调用兼容与边界情况。",
+      "deps": [
+        "s1-js-this"
+      ],
+      "related": [
+        "s5-handwrite-deep-clone"
+      ],
+      "tags": [
+        "手写",
+        "this",
+        "call",
+        "bind"
+      ],
+      "anchor": "临时挂属性调用后删，bind 返回新函数记 this",
+      "card_q": "手写 bind 要考虑哪些细节？",
+      "card_a": "返回新函数并绑定 this 与预设参数；兼容 new 调用时 new 优先（this 指向新实例）且需保留原型链接；还要处理参数拼接与返回值透传。",
+      "anim": "this-binding-viz",
+      "animIdea": "逐步执行手写 bind 的模拟实现，可视化 this 指向与参数传递过程",
+      "cross": [
+        {
+          "to": "s3-react-jsx-vdom",
+          "why": "类组件构造器 bind this 的历史用法正是该知识点的实战出处"
+        }
+      ],
+      "interview": [
+        "s8-interview-js-css"
+      ],
+      "orderHint": 2
+    },
+    {
+      "id": "s5-handwrite-debounce-throttle",
+      "title": "手写防抖与节流",
+      "stage": 5,
+      "dir": "stage5/s5-handwrite-debounce-throttle",
+      "desc": "手写防抖与节流：基础版→立即执行版→可取消版，理解时间戳/定时器两种节流实现与适用场景。",
+      "deps": [
+        "s1-js-event-loop",
+        "s1-js-scope-closure"
+      ],
+      "related": [
+        "s7-debounce-throttle-practice"
+      ],
+      "tags": [
+        "手写",
+        "防抖",
+        "节流",
+        "性能"
+      ],
+      "anchor": "防抖等最后一响，节流掐固定间隔",
+      "card_q": "防抖和节流的本质区别？",
+      "card_a": "防抖把多次触发合并为最后一次之后执行（搜索输入）；节流保证固定时间窗口内最多执行一次（滚动/拖拽）；前者重结果、后者控频率。",
+      "anim": "debounce-throttle-lab",
+      "animIdea": "同一高频事件流分别过防抖/节流管道，直观对比触发点分布",
+      "cross": [
+        {
+          "to": "s7-debounce-throttle-practice",
+          "why": "手写完原理，再到性能实践页看真实场景的参数选型"
+        }
+      ],
+      "interview": [
+        "s8-interview-js-css"
+      ],
+      "orderHint": 3
+    },
+    {
+      "id": "s5-handwrite-deep-clone",
+      "title": "手写深拷贝",
+      "stage": 5,
+      "dir": "stage5/s5-handwrite-deep-clone",
+      "desc": "手写深拷贝：处理循环引用（WeakMap）、引用类型分支（Date/RegExp/Map/Set）、性能与边界取舍。",
+      "deps": [
+        "s1-js-prototype",
+        "s1-js-es6"
+      ],
+      "related": [
+        "s3-react-state"
+      ],
+      "tags": [
+        "手写",
+        "深拷贝",
+        "递归",
+        "循环引用"
+      ],
+      "anchor": "递归克隆分类型，WeakMap 解循环",
+      "card_q": "深拷贝为什么要用 WeakMap？",
+      "card_a": "缓存已拷贝对象解决循环引用死递归；WeakMap 键为弱引用、不妨碍原对象被垃圾回收，比 Map 更适合这种临时缓存场景。",
+      "anim": "steps-player",
+      "animIdea": "递归调用栈可视化：克隆对象树时逐节点下钻、遇循环引用命中缓存回退",
+      "cross": [
+        {
+          "to": "s3-react-state",
+          "why": "Redux 不可变更新中的拷贝技巧与之同源"
+        }
+      ],
+      "interview": [
+        "s8-interview-cross-perf"
+      ],
+      "orderHint": 4
+    },
+    {
+      "id": "s5-mini-vue-reactivity",
+      "title": "mini-Vue 响应式（effect/ref）",
+      "stage": 5,
+      "dir": "stage5/s5-mini-vue-reactivity",
+      "desc": "从零实现 Vue3 响应式内核：track/trigger、effect 副作用、ref 与 computed 的惰性缓存，对应源码核心数百行。",
+      "deps": [
+        "s3-vue-reactivity",
+        "s1-js-event-loop"
+      ],
+      "related": [
+        "s5-vue3-reactivity-source"
+      ],
+      "tags": [
+        "vue",
+        "响应式",
+        "effect",
+        "手写框架"
+      ],
+      "anchor": "track 收依赖，trigger 跑 effect",
+      "card_q": "effect 与依赖收集是什么关系？",
+      "card_a": "effect 执行时把自己设为活跃副作用，读取响应式属性即触发 track 把 effect 记入该属性的依赖集合；写入时 trigger 取出集合重跑，形成数据→视图的自动更新闭环。",
+      "anim": "reactivity-viz",
+      "animIdea": "动画展示 targetMap→depsMap→dep 三层结构随读写操作的填充与触发",
+      "cross": [
+        {
+          "to": "s3-pinia",
+          "why": "Pinia store 的响应式内核就是这个 effect 系统"
+        }
+      ],
+      "interview": [
+        "s8-interview-frameworks"
+      ],
+      "orderHint": 5
+    },
+    {
+      "id": "s5-mini-vue-vdom-diff",
+      "title": "mini-Vue 虚拟 DOM 与 diff",
+      "stage": 5,
+      "dir": "stage5/s5-mini-vue-vdom-diff",
+      "desc": "实现简化版虚拟 DOM 与双端 diff：h 渲染、mount/patch、最长递增子序列优化移动，理解 key 真正的作用。",
+      "deps": [
+        "s5-mini-vue-reactivity",
+        "s3-react-jsx-vdom"
+      ],
+      "related": [
+        "s6-taro-uniapp"
+      ],
+      "tags": [
+        "vue",
+        "虚拟dom",
+        "diff",
+        "最长递增子序列"
+      ],
+      "anchor": "头尾互比定复用，最长递增少移动",
+      "card_q": "Vue3 的 diff 为什么用最长递增子序列？",
+      "card_a": "预处理首尾相同节点后，对中间乱序部分求 LIS 找出无需移动的最长稳定序列，只移动其余节点，把 DOM 移动次数降到最低。",
+      "anim": "vd-diff-viz",
+      "animIdea": "新旧子节点队列做双端比较动画，高亮 LIS 计算与最小移动集",
+      "cross": [
+        {
+          "to": "s6-taro-uniapp",
+          "why": "Taro 正是把这套 vdom diff 结果映射成多端节点操作"
+        }
+      ],
+      "interview": [
+        "s8-interview-frameworks"
+      ],
+      "orderHint": 6
+    },
+    {
+      "id": "s5-vue3-reactivity-source",
+      "title": "Vue3 响应式源码导读",
+      "stage": 5,
+      "dir": "stage5/s5-vue3-reactivity-source",
+      "desc": "导读 Vue3 响应式源码：Proxy 陷阱设计、依赖 cleanup、effectScope、computed 脏检查，从手写版过渡到生产级实现。",
+      "deps": [
+        "s5-mini-vue-reactivity"
+      ],
+      "related": [
+        "s3-vue-reactivity",
+        "s3-pinia"
+      ],
+      "tags": [
+        "vue",
+        "源码",
+        "proxy",
+        "响应式"
+      ],
+      "anchor": "Proxy 拦读写，副作用先清再收",
+      "card_q": "为什么 Vue3 用 Proxy 替代 defineProperty？",
+      "card_a": "Proxy 可拦截新增/删除属性、数组索引与 length 等所有操作，无需递归初始化、惰性代理性能更好；defineProperty 只能劫持已知属性，导致 Vue2 的种种限制。",
+      "anim": "reactivity-viz",
+      "animIdea": "对照手写版逐步开启生产级特性（cleanup/effectScope），观察依赖图变化",
+      "cross": [
+        {
+          "to": "s3-vue-reactivity",
+          "why": "回看使用层 API，每个行为都能在源码中找到对应实现"
+        }
+      ],
+      "interview": [
+        "s8-interview-frameworks"
+      ],
+      "orderHint": 7
+    },
+    {
+      "id": "s5-mini-react-fiber",
+      "title": "mini-React 简化 Fiber reconcile",
+      "stage": 5,
+      "dir": "stage5/s5-mini-react-fiber",
+      "desc": "实现简化 Fiber 架构：fiber 链表结构、render/commit 两阶段、可中断 reconcile 与时间切片雏形。",
+      "deps": [
+        "s3-react-hooks",
+        "s1-js-event-loop"
+      ],
+      "related": [
+        "s5-react-scheduler-source"
+      ],
+      "tags": [
+        "react",
+        "fiber",
+        "reconcile",
+        "可中断渲染"
+      ],
+      "anchor": "render 可中断，commit 一气呵成",
+      "card_q": "Fiber 架构解决了什么问题？",
+      "card_a": "老版递归 diff 不可中断、易形成长任务卡死主线程；Fiber 把工作拆成链表化的 fiber 单元，render 阶段可暂停让位高优任务，commit 阶段同步提交保证一致性。",
+      "anim": "scheduler-viz",
+      "animIdea": "任务队列动画：长任务被切成 fiber 单元帧间穿插执行，对比整块执行的卡顿",
+      "cross": [
+        {
+          "to": "s3-react-jsx-vdom",
+          "why": "vdom 树到 fiber 链表的转换是理解双缓冲的前提"
+        }
+      ],
+      "interview": [
+        "s8-interview-frameworks"
+      ],
+      "orderHint": 8
+    },
+    {
+      "id": "s5-react-hooks-source",
+      "title": "React Hooks 链表实现源码导读",
+      "stage": 5,
+      "dir": "stage5/s5-react-hooks-source",
+      "desc": "导读 React Hooks 实现：hook 链表与 fiber.memorizedState、mount/update 两套 dispatcher、useEffect 的被动队列时机。",
+      "deps": [
+        "s5-mini-react-fiber",
+        "s3-react-hooks"
+      ],
+      "related": [
+        "s3-react-state"
+      ],
+      "tags": [
+        "react",
+        "hooks",
+        "源码",
+        "链表"
+      ],
+      "anchor": "Hooks 挂 fiber 链表，顺序错位全盘崩",
+      "card_q": "为什么 Hooks 不能写在条件分支里？",
+      "card_a": "Hooks 按调用顺序存在 fiber 的链表上，更新时按同样顺序逐位匹配；条件调用导致链表错位，取到错误的 hook 状态引发错乱。",
+      "anim": "steps-player",
+      "animIdea": "动画展示 hook 链表在两次渲染间的按序对齐与错位崩溃场景",
+      "cross": [
+        {
+          "to": "s3-vue-composition",
+          "why": "组合式函数基于闭包作用域，与 Hooks 链表机制形成双栈对照"
+        }
+      ],
+      "interview": [
+        "s8-interview-frameworks"
+      ],
+      "orderHint": 9
+    },
+    {
+      "id": "s5-react-scheduler-source",
+      "title": "React 调度机制源码导读",
+      "stage": 5,
+      "dir": "stage5/s5-react-scheduler-source",
+      "desc": "导读 React 调度器：优先级 lane 模型、时间切片与 MessageChannel 宏任务、饥饿问题与过期时间处理。",
+      "deps": [
+        "s5-mini-react-fiber"
+      ],
+      "related": [
+        "s1-js-event-loop",
+        "s7-core-web-vitals"
+      ],
+      "tags": [
+        "react",
+        "调度",
+        "时间切片",
+        "优先级"
+      ],
+      "anchor": "切片让出主线程，高优先级可插队",
+      "card_q": "React 时间切片为什么用 MessageChannel 而不是 setTimeout？",
+      "card_a": "setTimeout 有最小 4ms 嵌套延迟且精度差；MessageChannel 宏任务嵌套无延迟、触发时机更早，能在帧空闲尽早让出主线程，实现更细的切片。",
+      "anim": "scheduler-viz",
+      "animIdea": "不同优先级任务入队动画，展示插队、时间片到期让出与饥饿防护",
+      "cross": [
+        {
+          "to": "s1-js-event-loop",
+          "why": "调度器本质是把工作切片塞回事件循环的宏任务"
+        },
+        {
+          "to": "s7-core-web-vitals",
+          "why": "调度机制直接影响 INP 中交互响应的长任务问题"
+        }
+      ],
+      "interview": [
+        "s8-interview-frameworks",
+        "s8-interview-cross-perf"
+      ],
+      "orderHint": 10
+    },
+    {
+      "id": "s5-mini-bundler",
+      "title": "手写简易打包器",
+      "stage": 5,
+      "dir": "stage5/s5-mini-bundler",
+      "desc": "手写迷你打包器：依赖图构建（AST/解析 import）、模块包装、chunk 生成与 loader 概念，打通构建原理。",
+      "deps": [
+        "s4-esm-cjs",
+        "s4-vite"
+      ],
+      "related": [
+        "s7-lazyload-codesplit"
+      ],
+      "tags": [
+        "打包器",
+        "ast",
+        "依赖图",
+        "构建原理"
+      ],
+      "anchor": "解析依赖画图，包装模块串联执行",
+      "card_q": "打包器的核心流程是什么？",
+      "card_a": "从入口解析 AST 收集 import 依赖→递归构建依赖图→把每个模块包装成函数（用缓存实现单例）→拼接 runtime 按依赖图加载执行，生成 bundle。",
+      "anim": "bundler-flow",
+      "animIdea": "从入口文件开始动画式展开依赖图，再折叠成单个 bundle 的过程",
+      "cross": [
+        {
+          "to": "s7-lazyload-codesplit",
+          "why": "理解 chunk 切分原理才能做好按需加载策略"
+        }
+      ],
+      "interview": [
+        "s8-interview-engineering"
+      ],
+      "orderHint": 11
+    },
+    {
+      "id": "s6-miniprogram",
+      "title": "小程序架构与双线程模型",
+      "stage": 6,
+      "dir": "stage6/s6-miniprogram",
+      "desc": "理解小程序双线程架构：逻辑层与渲染层分离、setData 通信成本、原生组件与包体积限制，掌握开发约束。",
+      "deps": [
+        "s2-browser-render"
+      ],
+      "related": [
+        "s6-taro-uniapp"
+      ],
+      "tags": [
+        "小程序",
+        "双线程",
+        "setdata",
+        "架构"
+      ],
+      "anchor": "逻辑渲染两线程，setData 是界桥",
+      "card_q": "小程序为什么比 H5 慢在通信上？",
+      "card_a": "逻辑层与渲染层是两个线程，setData 的数据要序列化跨线程传输再触发渲染；频繁/大数据量 setData 造成通信瓶颈，应合并更新、只传变化字段。",
+      "anim": "steps-player",
+      "animIdea": "动画演示一次 setData 从逻辑层序列化跨桥到渲染层更新的完整路径与耗时",
+      "cross": [
+        {
+          "to": "s3-vue-communication",
+          "why": "对照框架组件通信，理解小程序原生通信模型的设计取舍"
+        }
+      ],
+      "interview": [
+        "s8-interview-cross-perf"
+      ],
+      "orderHint": 1
+    },
+    {
+      "id": "s6-taro-uniapp",
+      "title": "Taro/uni-app 编译原理概览",
+      "stage": 6,
+      "dir": "stage6/s6-taro-uniapp",
+      "desc": "概览 Taro/uni-app 的编译时与运行时方案：模板转换、vdom 映射到多端节点的桥接原理与方案差异。",
+      "deps": [
+        "s6-miniprogram",
+        "s3-vue-composition"
+      ],
+      "related": [
+        "s5-mini-vue-vdom-diff"
+      ],
+      "tags": [
+        "taro",
+        "uniapp",
+        "跨端",
+        "编译原理"
+      ],
+      "anchor": "编译时转模板，运行时映射节点",
+      "card_q": "Taro 运行时方案如何让 React 跑在小程序上？",
+      "card_a": "用自定义渲染器接管 React 的 vdom 操作，把增删改查翻译成小程序指令（setData/模板数据绑定），本质是把框架 diff 结果映射成宿主节点操作。",
+      "anim": "vd-diff-viz",
+      "animIdea": "一次组件更新在小程序侧的 vdom diff→宿主指令映射全过程动画",
+      "cross": [
+        {
+          "to": "s5-mini-vue-vdom-diff",
+          "why": "Taro 的桥接层正是消费 vdom diff 结果的下游"
+        }
+      ],
+      "interview": [
+        "s8-interview-cross-perf"
+      ],
+      "orderHint": 2
+    },
+    {
+      "id": "s6-react-native-bridge",
+      "title": "React Native 桥机制概览",
+      "stage": 6,
+      "dir": "stage6/s6-react-native-bridge",
+      "desc": "概览 RN 的 JS 与原生通信：新旧架构（Bridge 异步消息 vs JSI/Fabric 直调）、序列化成本与性能影响。",
+      "deps": [
+        "s6-miniprogram",
+        "s3-react-jsx-vdom"
+      ],
+      "related": [
+        "s7-core-web-vitals"
+      ],
+      "tags": [
+        "react-native",
+        "桥接",
+        "jsi",
+        "跨端"
+      ],
+      "anchor": "老桥异步传 JSON，新桥 JSI 直调",
+      "card_q": "RN 新架构（JSI）解决了旧 Bridge 的什么问题？",
+      "card_a": "旧 Bridge 异步批量传 JSON，序列化有延迟与拷贝开销，高频率通信易阻塞；JSI 让 JS 持有原生对象引用、可同步直调，免序列化、低延迟。",
+      "anim": "steps-player",
+      "animIdea": "对比旧桥消息队列 vs JSI 直调的通信时序与延迟差异动画",
+      "cross": [
+        {
+          "to": "s1-js-event-loop",
+          "why": "桥消息在 JS 侧同样走事件循环，理解队列才能分析卡顿"
+        }
+      ],
+      "interview": [
+        "s8-interview-cross-perf"
+      ],
+      "orderHint": 3
+    },
+    {
+      "id": "s6-electron",
+      "title": "Electron 基础",
+      "stage": 6,
+      "dir": "stage6/s6-electron",
+      "desc": "掌握 Electron 主进程/渲染进程模型、进程间通信、预加载脚本与安全配置，能搭建基础桌面应用。",
+      "deps": [
+        "s2-security-xss-csrf"
+      ],
+      "related": [
+        "s6-hybrid-webview"
+      ],
+      "tags": [
+        "electron",
+        "桌面端",
+        "ipc",
+        "进程"
+      ],
+      "anchor": "主进程管窗口，预加载开白名单",
+      "card_q": "Electron 中 preload 脚本的作用？",
+      "card_a": "在渲染进程加载页面前运行、拥有受限 Node 能力，通过 contextBridge 向页面暴露安全 API，避免直接开启 nodeIntegration 造成 XSS 提权风险。",
+      "anim": "steps-player",
+      "animIdea": "演示主进程/渲染进程/preload 三者的 IPC 消息往来与权限边界",
+      "cross": [
+        {
+          "to": "s4-vite",
+          "why": "electron-vite 等脚手架复用 Vite 构建主/渲染双端代码"
+        }
+      ],
+      "interview": [
+        "s8-interview-cross-perf"
+      ],
+      "orderHint": 4
+    },
+    {
+      "id": "s6-hybrid-webview",
+      "title": "Hybrid 与 WebView 通信",
+      "stage": 6,
+      "dir": "stage6/s6-hybrid-webview",
+      "desc": "掌握 Hybrid 开发模式与 JSBridge 通信原理：URL 拦截/注入 API 两种方案、离线包与原生能力调用。",
+      "deps": [
+        "s2-cors"
+      ],
+      "related": [
+        "s2-security-xss-csrf"
+      ],
+      "tags": [
+        "hybrid",
+        "webview",
+        "jsbridge",
+        "离线包"
+      ],
+      "anchor": "H5 壳里跑，Bridge 通原生",
+      "card_q": "JSBridge 的两种实现原理是什么？",
+      "card_a": "URL 拦截：H5 发自定义协议请求，原生拦截 scheme 解析执行；注入 API：原生向 window 注入对象、H5 直接调用，更高效。两者都以回调 id 关联异步结果。",
+      "anim": "steps-player",
+      "animIdea": "动画演示 H5 调用拍照能力经 Bridge 到原生再回调的完整消息闭环",
+      "cross": [
+        {
+          "to": "s2-security-xss-csrf",
+          "why": "Bridge 暴露原生能力，必须做域名白名单与鉴权防注入"
+        }
+      ],
+      "interview": [
+        "s8-interview-cross-perf"
+      ],
+      "orderHint": 5
+    },
+    {
+      "id": "s6-cross-adaptation",
+      "title": "跨端适配方案（rpx/rem/vw/安全区）",
+      "stage": 6,
+      "dir": "stage6/s6-cross-adaptation",
+      "desc": "掌握 rpx/rem/vw 方案与安全区适配：原理换算、动态 rem、viewport-fit 与 env() 处理刘海屏。",
+      "deps": [
+        "s1-flex-grid",
+        "s1-css-box-model"
+      ],
+      "related": [
+        "s6-cross-perf"
+      ],
+      "tags": [
+        "适配",
+        "rpx",
+        "rem",
+        "安全区",
+        "viewport"
+      ],
+      "anchor": "rem 随根变，vw 按屏算，safe-area 让出边",
+      "card_q": "rem 适配方案的原理？",
+      "card_a": "按屏宽动态设置 html 的 font-size，元素用 rem 相对根字号缩放，实现等比适配；区别于 vw 直接按视口百分比，两者可结合，注意极端屏的上下限。",
+      "anim": "layout-unit-lab",
+      "animIdea": "切换不同屏幕尺寸，实时对比 px/rem/vw 元素的缩放表现",
+      "cross": [
+        {
+          "to": "s2-browser-render",
+          "why": "单位换算发生在样式计算与布局阶段，影响排版结果"
+        }
+      ],
+      "interview": [
+        "s8-interview-cross-perf"
+      ],
+      "orderHint": 6
+    },
+    {
+      "id": "s6-cross-perf",
+      "title": "跨端场景下的性能优化",
+      "stage": 6,
+      "dir": "stage6/s6-cross-perf",
+      "desc": "汇总跨端场景性能优化：setData/桥通信瘦身、分包加载、图片与长列表优化、启动性能分析思路。",
+      "deps": [
+        "s6-miniprogram",
+        "s6-cross-adaptation"
+      ],
+      "related": [
+        "s7-first-screen"
+      ],
+      "tags": [
+        "性能优化",
+        "跨端",
+        "分包",
+        "长列表"
+      ],
+      "anchor": "少过桥懒分包，长列表虚拟化",
+      "card_q": "小程序长列表卡顿的优化思路？",
+      "card_a": "减少 setData 频率与数据量、长列表虚拟渲染只挂可视区、图片懒加载与合适尺寸、减少节点层级、分包按需下载，必要时把重计算移到 Worker。",
+      "anim": "steps-player",
+      "animIdea": "逐条应用优化手段，对比前后帧率与内存曲线的动画",
+      "cross": [
+        {
+          "to": "s7-first-screen",
+          "why": "首屏优化方法论在跨端同样适用，只是瓶颈点不同"
+        },
+        {
+          "to": "s7-debounce-throttle-practice",
+          "why": "滚动场景的节流在跨端长列表中是常规手段"
+        }
+      ],
+      "interview": [
+        "s8-interview-cross-perf"
+      ],
+      "orderHint": 7
+    },
+    {
+      "id": "s7-first-screen",
+      "title": "首屏性能优化",
+      "stage": 7,
+      "dir": "stage7/s7-first-screen",
+      "desc": "系统掌握首屏性能优化：关键渲染路径、资源加载优先级、SSR/预渲染、指标测量与优化清单。",
+      "deps": [
+        "s2-browser-render",
+        "s2-http-cache"
+      ],
+      "related": [
+        "s7-core-web-vitals",
+        "s6-cross-perf"
+      ],
+      "tags": [
+        "性能",
+        "首屏",
+        "关键渲染路径",
+        "ssr"
+      ],
+      "anchor": "关键路径最短化，先见内容再补全",
+      "card_q": "首屏优化有哪些核心手段？",
+      "card_a": "压缩关键路径（内联关键 CSS/延迟 JS）、路由与组件代码分割、图片懒加载与首屏图预加载、CDN 与缓存、SSR/预渲染减少白屏、接口并行与预请求。",
+      "anim": "render-pipeline",
+      "animIdea": "瀑布图动画展示优化前后资源加载顺序与首屏时间的缩短",
+      "cross": [
+        {
+          "to": "s4-vite",
+          "why": "构建期的 chunk 策略与预加载指令是首屏优化的工程抓手"
+        }
+      ],
+      "interview": [
+        "s8-interview-engineering",
+        "s8-interview-cross-perf"
+      ],
+      "orderHint": 1
+    },
+    {
+      "id": "s7-lazyload-codesplit",
+      "title": "懒加载与代码分割",
+      "stage": 7,
+      "dir": "stage7/s7-lazyload-codesplit",
+      "desc": "掌握代码分割与懒加载：动态 import、路由级/组件级分割、tree-shaking 与图片懒加载的实现与权衡。",
+      "deps": [
+        "s7-first-screen",
+        "s4-vite"
+      ],
+      "related": [
+        "s2-http-cache",
+        "s5-mini-bundler"
+      ],
+      "tags": [
+        "懒加载",
+        "代码分割",
+        "tree-shaking",
+        "动态import"
+      ],
+      "anchor": "按需分割路由级，占位骨架防跳动",
+      "card_q": "动态 import 与静态 import 的区别？",
+      "card_a": "静态 import 编译期确定依赖并打包进主 chunk；动态 import() 返回 Promise、运行时按需加载独立 chunk，实现路由级懒加载，但过度分割会造成请求碎片化。",
+      "anim": "bundler-flow",
+      "animIdea": "动画展示 import() 调用触发新 chunk 下载并执行的时序",
+      "cross": [
+        {
+          "to": "s2-http-cache",
+          "why": "分割产物依赖内容 hash 与缓存策略配合才能长效复用"
+        }
+      ],
+      "interview": [
+        "s8-interview-engineering"
+      ],
+      "orderHint": 2
+    },
+    {
+      "id": "s7-debounce-throttle-practice",
+      "title": "防抖节流性能实践",
+      "stage": 7,
+      "dir": "stage7/s7-debounce-throttle-practice",
+      "desc": "把防抖节流用到真实性能场景：滚动/输入/接口请求的参数选型、防抖取消与节流尾调用的取舍。",
+      "deps": [
+        "s5-handwrite-debounce-throttle",
+        "s7-first-screen"
+      ],
+      "related": [
+        "s6-cross-perf"
+      ],
+      "tags": [
+        "性能优化",
+        "防抖",
+        "节流",
+        "实战"
+      ],
+      "anchor": "输入防抖三百度，滚动节流十六毫秒",
+      "card_q": "搜索输入框为什么要用防抖？参数怎么选？",
+      "card_a": "合并连续输入避免每键一次请求；一般取 300ms 停顿阈值，配合取消上一次请求（AbortController）防竞态；越短越实时但请求越多，需平衡体验与成本。",
+      "anim": "debounce-throttle-lab",
+      "animIdea": "真实输入框/滚动容器场景演示不同参数下事件触发与请求次数对比",
+      "cross": [
+        {
+          "to": "s6-cross-perf",
+          "why": "跨端滚动列表的高频事件同样依赖节流控制频率"
+        }
+      ],
+      "interview": [
+        "s8-interview-cross-perf"
+      ],
+      "orderHint": 3
+    },
+    {
+      "id": "s7-core-web-vitals",
+      "title": "Core Web Vitals 核心指标",
+      "stage": 7,
+      "dir": "stage7/s7-core-web-vitals",
+      "desc": "掌握三大核心指标 LCP/CLS/INP 的定义、测量（实验室与真实用户）与针对性优化手法。",
+      "deps": [
+        "s7-first-screen",
+        "s2-browser-render"
+      ],
+      "related": [
+        "s5-react-scheduler-source",
+        "s1-css-animation"
+      ],
+      "tags": [
+        "性能",
+        "core-web-vitals",
+        "lcp",
+        "inp",
+        "cls"
+      ],
+      "anchor": "LCP 求快 CLS 求稳 INP 求灵",
+      "card_q": "CLS 怎么产生的？如何避免？",
+      "card_a": "异步内容插入未预留空间导致布局偏移；给图片视频定宽高或 aspect-ratio、广告位预留占位、动态插入放进已预留容器、避免在视口顶部插入内容。",
+      "anim": "render-pipeline",
+      "animIdea": "页面加载时间线上标注 LCP 时刻、累计偏移矩形与交互延迟的测量动画",
+      "cross": [
+        {
+          "to": "s5-react-scheduler-source",
+          "why": "INP 优化离不开把长任务切片让出主线程的调度思想"
+        }
+      ],
+      "interview": [
+        "s8-interview-cross-perf"
+      ],
+      "orderHint": 4
+    },
+    {
+      "id": "s7-unit-test",
+      "title": "前端单元测试",
+      "stage": 7,
+      "dir": "stage7/s7-unit-test",
+      "desc": "掌握前端单元测试：Vitest/Jest 基础、组件测试（用户行为驱动）、mock 策略与测试金字塔落地。",
+      "deps": [
+        "s4-eslint-prettier"
+      ],
+      "related": [
+        "s4-git",
+        "s3-react-hooks"
+      ],
+      "tags": [
+        "测试",
+        "单元测试",
+        "vitest",
+        "mock"
+      ],
+      "anchor": "测行为不测实现，金字塔保速稳",
+      "card_q": "好的单元测试应该测什么？",
+      "card_a": "测公开行为与输出而非内部实现，重构时测试不碎；组件测试模拟用户交互并断言可见结果；实现细节（内部 state/私有方法）交给类型检查与集成测试。",
+      "anim": "steps-player",
+      "animIdea": "红绿重构循环演示：失败测试→实现→通过的全流程动画",
+      "cross": [
+        {
+          "to": "s4-git",
+          "why": "测试接入提交钩子与 CI 形成质量门禁"
+        }
+      ],
+      "interview": [
+        "s8-interview-cross-perf"
+      ],
+      "orderHint": 5
+    },
+    {
+      "id": "s8-interview-js-css",
+      "title": "JS 与 CSS 高频面试题精讲",
+      "stage": 8,
+      "dir": "stage8/s8-interview-js-css",
+      "desc": "JS 与 CSS 高频题精讲：类型/闭包/原型/this/事件循环 + 盒模型/层叠/布局/动画，配答题框架与手写题套路。",
+      "deps": [
+        "s1-js-event-loop",
+        "s1-css-cascade",
+        "s1-js-prototype"
+      ],
+      "related": [],
+      "tags": [
+        "面试",
+        "javascript",
+        "css",
+        "手写题"
+      ],
+      "anchor": "原理答三句，手写先讲思路再落笔",
+      "card_q": "面试回答原理题的通用框架？",
+      "card_a": "先一句话给结论，再分点讲机制（是什么/为什么/怎么用），最后补一个边界或实战例子；手写题先口述思路与复杂度，再写代码，边写边说。",
+      "anim": "steps-player",
+      "animIdea": "以事件循环真题为例演示'读题→画队列→推输出'的答题步骤",
+      "cross": [
+        {
+          "to": "s5-handwrite-promise",
+          "why": "手写 Promise 是本页手写题套路的最佳实战演练场"
+        }
+      ],
+      "interview": [
+        "s8-interview-js-css"
+      ],
+      "orderHint": 1
+    },
+    {
+      "id": "s8-interview-frameworks",
+      "title": "框架双栈高频面试题精讲",
+      "stage": 8,
+      "dir": "stage8/s8-interview-frameworks",
+      "desc": "Vue/React 双栈高频题精讲：响应式原理、diff、Hooks/组合式、状态管理与路由，双栈对照答题。",
+      "deps": [
+        "s3-react-hooks",
+        "s3-vue-reactivity"
+      ],
+      "related": [],
+      "tags": [
+        "面试",
+        "vue",
+        "react",
+        "源码"
+      ],
+      "anchor": "双栈对照各一句，原理答完带源码收尾",
+      "card_q": "被问'Vue 和 React 响应式区别'怎么答？",
+      "card_a": "Vue 细粒度依赖收集自动更新（Proxy/effect）；React 不可变数据+调度重渲染，靠 diff 出最小变更；再各补一句代价：Vue 注意解构失效，React 注意依赖数组与 memo。",
+      "anim": "steps-player",
+      "animIdea": "双栏对照动画：同一次数据修改在 Vue 依赖触发与 React 调度重渲染中的路径差异",
+      "cross": [
+        {
+          "to": "s5-mini-react-fiber",
+          "why": "Fiber 实现经历是框架原理题的高阶加分素材"
+        }
+      ],
+      "interview": [
+        "s8-interview-frameworks"
+      ],
+      "orderHint": 2
+    },
+    {
+      "id": "s8-interview-engineering",
+      "title": "工程化与浏览器高频面试题精讲",
+      "stage": 8,
+      "dir": "stage8/s8-interview-engineering",
+      "desc": "工程化与浏览器高频题精讲：渲染原理/缓存/跨域/安全 + 构建/模块化/依赖管理，讲清 why 层。",
+      "deps": [
+        "s2-browser-render",
+        "s4-vite"
+      ],
+      "related": [],
+      "tags": [
+        "面试",
+        "工程化",
+        "浏览器",
+        "构建"
+      ],
+      "anchor": "被问现象答原理，被问优化给清单，收尾给取舍",
+      "card_q": "被问'从输入 URL 到页面展示'怎么答出层次？",
+      "card_a": "按 DNS→TCP/TLS→HTTP→解析构建 DOM/CSSOM→布局绘制合成→缓存介入的主线答，每步加可优化点（预解析/CDN/缓存策略/关键渲染路径），体现体系化。",
+      "anim": "steps-player",
+      "animIdea": "按时间轴展开完整链路的答题地图动画，逐段点亮要点",
+      "cross": [
+        {
+          "to": "s7-first-screen",
+          "why": "性能优化题与本页工程题常连环追问，方法论互通"
+        }
+      ],
+      "interview": [
+        "s8-interview-engineering"
+      ],
+      "orderHint": 3
+    },
+    {
+      "id": "s8-interview-cross-perf",
+      "title": "跨端与性能场景面试题精讲",
+      "stage": 8,
+      "dir": "stage8/s8-interview-cross-perf",
+      "desc": "跨端与性能场景题精讲：小程序/RN/Hybrid 原理问答 + 性能指标/优化方案的场景设计题。",
+      "deps": [
+        "s6-cross-perf",
+        "s7-core-web-vitals"
+      ],
+      "related": [],
+      "tags": [
+        "面试",
+        "跨端",
+        "性能",
+        "场景题"
+      ],
+      "anchor": "场景题先量化定位，再分层给方案取舍",
+      "card_q": "场景题'页面卡顿怎么排查'的答题框架？",
+      "card_a": "先定位：Performance 录制看长任务/重排、指标看 INP/CLS；再分层给方案：渲染层（合成层/虚拟列表）、逻辑层（节流/切片）、资源层（分割/懒加载），最后讲验证与监控闭环。",
+      "anim": "steps-player",
+      "animIdea": "排查决策树动画：从现象出发按分支定位瓶颈层",
+      "cross": [
+        {
+          "to": "s6-miniprogram",
+          "why": "双线程模型是跨端性能题最常考的原理锚点"
+        }
+      ],
+      "interview": [
+        "s8-interview-cross-perf"
+      ],
+      "orderHint": 4
+    }
+  ],
+  "interviewBacklinks": {
+    "s8-interview-js-css": [
+      "s1-html-semantic",
+      "s1-css-box-model",
+      "s1-css-cascade",
+      "s1-flex-grid",
+      "s1-position-bfc",
+      "s1-css-animation",
+      "s1-js-types",
+      "s1-js-scope-closure",
+      "s1-js-prototype",
+      "s1-js-this",
+      "s1-js-event-loop",
+      "s1-js-es6",
+      "s5-handwrite-promise",
+      "s5-handwrite-call-apply-bind",
+      "s5-handwrite-debounce-throttle"
+    ],
+    "s8-interview-frameworks": [
+      "s3-vue-composition",
+      "s3-vue-reactivity",
+      "s3-vue-communication",
+      "s3-vue-router",
+      "s3-pinia",
+      "s3-react-jsx-vdom",
+      "s3-react-hooks",
+      "s3-react-state",
+      "s3-react-router",
+      "s5-mini-vue-reactivity",
+      "s5-mini-vue-vdom-diff",
+      "s5-vue3-reactivity-source",
+      "s5-mini-react-fiber",
+      "s5-react-hooks-source",
+      "s5-react-scheduler-source"
+    ],
+    "s8-interview-engineering": [
+      "s2-ts-basics",
+      "s2-ts-generics",
+      "s2-ts-utility-types",
+      "s2-browser-render",
+      "s2-http-cache",
+      "s2-cors",
+      "s2-security-xss-csrf",
+      "s4-esm-cjs",
+      "s4-npm-pnpm",
+      "s4-vite",
+      "s4-git",
+      "s4-eslint-prettier",
+      "s5-mini-bundler",
+      "s7-first-screen",
+      "s7-lazyload-codesplit"
+    ],
+    "s8-interview-cross-perf": [
+      "s1-js-event-loop",
+      "s2-browser-render",
+      "s5-handwrite-deep-clone",
+      "s5-react-scheduler-source",
+      "s6-miniprogram",
+      "s6-taro-uniapp",
+      "s6-react-native-bridge",
+      "s6-electron",
+      "s6-hybrid-webview",
+      "s6-cross-adaptation",
+      "s6-cross-perf",
+      "s7-first-screen",
+      "s7-debounce-throttle-practice",
+      "s7-core-web-vitals",
+      "s7-unit-test"
+    ]
+  }
+}

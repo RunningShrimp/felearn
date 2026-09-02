@@ -1,0 +1,256 @@
+- generic [active] [ref=f7e1]:
+  - banner [ref=f7e2]:
+    - link "🗺️ 前端学习地图" [ref=f7e3] [cursor=pointer]:
+      - /url: "#/"
+    - navigation "主导航" [ref=f7e4]:
+      - link "地图" [ref=f7e5] [cursor=pointer]:
+        - /url: "#/"
+      - link "复习" [ref=f7e6] [cursor=pointer]:
+        - /url: "#/review"
+      - link "错题本" [ref=f7e7] [cursor=pointer]:
+        - /url: "#/wrong"
+    - searchbox "全站搜索" [ref=f7e10]
+  - main [ref=f7e11]:
+    - generic [ref=f7e445]:
+      - generic [ref=f7e446]:
+        - generic [ref=f7e448]:
+          - generic [ref=f7e449]: 全站进度
+          - generic [ref=f7e450]: 0 / 60 个知识点（0%）
+        - generic [ref=f7e452]:
+          - link "阶段1 基础三件套 0/12" [ref=f7e453] [cursor=pointer]:
+            - /url: "#/t/s1-css-animation"
+            - text: 阶段1 基础三件套
+            - generic [ref=f7e455]: 0/12
+          - link "阶段2 进阶 0/7" [ref=f7e457] [cursor=pointer]:
+            - /url: "#/t/s2-browser-render"
+            - text: 阶段2 进阶
+            - generic [ref=f7e459]: 0/7
+          - link "阶段3 框架双栈 0/9" [ref=f7e461] [cursor=pointer]:
+            - /url: "#/t/s3-pinia"
+            - text: 阶段3 框架双栈
+            - generic [ref=f7e463]: 0/9
+          - link "阶段4 工程化 0/5" [ref=f7e465] [cursor=pointer]:
+            - /url: "#/t/s4-eslint-prettier"
+            - text: 阶段4 工程化
+            - generic [ref=f7e467]: 0/5
+          - link "阶段5 源码解析与手写 0/11" [ref=f7e469] [cursor=pointer]:
+            - /url: "#/t/s5-handwrite-call-apply-bind"
+            - text: 阶段5 源码解析与手写
+            - generic [ref=f7e471]: 0/11
+          - link "阶段6 跨端开发与优化 0/7" [ref=f7e473] [cursor=pointer]:
+            - /url: "#/t/s6-cross-adaptation"
+            - text: 阶段6 跨端开发与优化
+            - generic [ref=f7e475]: 0/7
+          - link "阶段7 性能与质量 0/5" [ref=f7e477] [cursor=pointer]:
+            - /url: "#/t/s7-core-web-vitals"
+            - text: 阶段7 性能与质量
+            - generic [ref=f7e479]: 0/5
+          - link "阶段8 面试冲刺 0/4" [ref=f7e481] [cursor=pointer]:
+            - /url: "#/t/s8-interview-cross-perf"
+            - text: 阶段8 面试冲刺
+            - generic [ref=f7e483]: 0/4
+      - link "▶ 继续学习：HTML 语义化" [ref=f7e486] [cursor=pointer]:
+        - /url: "#/t/s1-html-semantic"
+    - generic [ref=f7e487]:
+      - img [ref=f7e489]:
+        - generic [ref=f7e540]: 阶段1 · 基础三件套
+        - generic [ref=f7e543]: 阶段2 · 进阶
+        - generic [ref=f7e546]: 阶段3 · 框架双栈
+        - generic [ref=f7e549]: 阶段4 · 工程化
+        - generic [ref=f7e552]: 阶段5 · 源码解析与手写
+        - generic [ref=f7e555]: 阶段6 · 跨端开发与优化
+        - generic [ref=f7e558]: 阶段7 · 性能与质量
+        - generic [ref=f7e561]: 阶段8 · 面试冲刺
+        - generic [ref=f7e564] [cursor=pointer]:
+          - generic [ref=f7e567]: CSS 动画
+          - generic [ref=f7e568]: 第 4 站 · 未学
+        - generic [ref=f7e569] [cursor=pointer]:
+          - generic [ref=f7e572]: CSS 盒模型
+          - generic [ref=f7e573]: 第 2 站 · 进行中
+        - generic [ref=f7e574] [cursor=pointer]:
+          - generic [ref=f7e577]: CSS 选择器与层叠
+          - generic [ref=f7e578]: 第 3 站 · 未学
+        - generic [ref=f7e579] [cursor=pointer]:
+          - generic [ref=f7e582]: Flex 与 Grid 布局
+          - generic [ref=f7e583]: 第 5 站 · 未学
+        - generic [ref=f7e584] [cursor=pointer]:
+          - generic [ref=f7e587]: HTML 语义化
+          - generic [ref=f7e588]: 第 1 站 · 未学
+        - generic [ref=f7e589] [cursor=pointer]:
+          - generic [ref=f7e592]: ES6+ 核心新特性
+          - generic [ref=f7e593]: 第 9 站 · 未学
+        - generic [ref=f7e594] [cursor=pointer]:
+          - generic [ref=f7e597]: 异步与事件循环
+          - generic [ref=f7e598]: 第 10 站 · 未学
+        - generic [ref=f7e599] [cursor=pointer]:
+          - generic [ref=f7e602]: 原型链
+          - generic [ref=f7e603]: 第 7 站 · 未学
+        - generic [ref=f7e604] [cursor=pointer]:
+          - generic [ref=f7e607]: 作用域与闭包
+          - generic [ref=f7e608]: 第 8 站 · 未学
+        - generic [ref=f7e609] [cursor=pointer]:
+          - generic [ref=f7e612]: this 的指向规则
+          - generic [ref=f7e613]: 第 11 站 · 未学
+        - generic [ref=f7e614] [cursor=pointer]:
+          - generic [ref=f7e617]: JS 类型与隐式转换
+          - generic [ref=f7e618]: 第 6 站 · 未学
+        - generic [ref=f7e619] [cursor=pointer]:
+          - generic [ref=f7e622]: 定位与 BFC
+          - generic [ref=f7e623]: 第 12 站 · 未学
+        - generic [ref=f7e624] [cursor=pointer]:
+          - generic [ref=f7e627]: 浏览器渲染原理与重排重绘
+          - generic [ref=f7e628]: 第 1 站 · 未学
+        - generic [ref=f7e629] [cursor=pointer]:
+          - generic [ref=f7e632]: 跨域与同源策略
+          - generic [ref=f7e633]: 第 3 站 · 未学
+        - generic [ref=f7e634] [cursor=pointer]:
+          - generic [ref=f7e637]: HTTP/HTTPS 与缓存
+          - generic [ref=f7e638]: 第 2 站 · 未学
+        - generic [ref=f7e639] [cursor=pointer]:
+          - generic [ref=f7e642]: XSS/CSRF 安全基础
+          - generic [ref=f7e643]: 第 4 站 · 未学
+        - generic [ref=f7e644] [cursor=pointer]:
+          - generic [ref=f7e647]: TypeScript 类型系统基础
+          - generic [ref=f7e648]: 第 5 站 · 未学
+        - generic [ref=f7e649] [cursor=pointer]:
+          - generic [ref=f7e652]: TypeScript 泛型
+          - generic [ref=f7e653]: 第 6 站 · 未学
+        - generic [ref=f7e654] [cursor=pointer]:
+          - generic [ref=f7e657]: TypeScript 工具类型
+          - generic [ref=f7e658]: 第 7 站 · 未学
+        - generic [ref=f7e659] [cursor=pointer]:
+          - generic [ref=f7e662]: Pinia 状态管理
+          - generic [ref=f7e663]: 第 8 站 · 未学
+        - generic [ref=f7e664] [cursor=pointer]:
+          - generic [ref=f7e667]: React Hooks 体系
+          - generic [ref=f7e668]: 第 2 站 · 未学
+        - generic [ref=f7e669] [cursor=pointer]:
+          - generic [ref=f7e672]: React JSX 与虚拟 DOM
+          - generic [ref=f7e673]: 第 1 站 · 未学
+        - generic [ref=f7e674] [cursor=pointer]:
+          - generic [ref=f7e677]: React Router
+          - generic [ref=f7e678]: 第 3 站 · 未学
+        - generic [ref=f7e679] [cursor=pointer]:
+          - generic [ref=f7e682]: React 状态管理（Redux/Zustand）
+          - generic [ref=f7e683]: 第 4 站 · 未学
+        - generic [ref=f7e684] [cursor=pointer]:
+          - generic [ref=f7e687]: Vue 组件通信
+          - generic [ref=f7e688]: 第 6 站 · 未学
+        - generic [ref=f7e689] [cursor=pointer]:
+          - generic [ref=f7e692]: Vue3 组合式 API
+          - generic [ref=f7e693]: 第 5 站 · 未学
+        - generic [ref=f7e694] [cursor=pointer]:
+          - generic [ref=f7e697]: Vue3 响应式系统（使用层）
+          - generic [ref=f7e698]: 第 7 站 · 未学
+        - generic [ref=f7e699] [cursor=pointer]:
+          - generic [ref=f7e702]: Vue Router
+          - generic [ref=f7e703]: 第 9 站 · 未学
+        - generic [ref=f7e704] [cursor=pointer]:
+          - generic [ref=f7e707]: ESLint 与 Prettier 代码规范
+          - generic [ref=f7e708]: 第 4 站 · 未学
+        - generic [ref=f7e709] [cursor=pointer]:
+          - generic [ref=f7e712]: ES Module 与 CommonJS
+          - generic [ref=f7e713]: 第 1 站 · 未学
+        - generic [ref=f7e714] [cursor=pointer]:
+          - generic [ref=f7e717]: Git 工作流
+          - generic [ref=f7e718]: 第 2 站 · 未学
+        - generic [ref=f7e719] [cursor=pointer]:
+          - generic [ref=f7e722]: npm 与 pnpm 依赖管理
+          - generic [ref=f7e723]: 第 3 站 · 未学
+        - generic [ref=f7e724] [cursor=pointer]:
+          - generic [ref=f7e727]: Vite 原理与配置
+          - generic [ref=f7e728]: 第 5 站 · 未学
+        - generic [ref=f7e729] [cursor=pointer]:
+          - generic [ref=f7e732]: 手写 call/apply/bind
+          - generic [ref=f7e733]: 第 1 站 · 未学
+        - generic [ref=f7e734] [cursor=pointer]:
+          - generic [ref=f7e737]: 手写防抖与节流
+          - generic [ref=f7e738]: 第 2 站 · 未学
+        - generic [ref=f7e739] [cursor=pointer]:
+          - generic [ref=f7e742]: 手写深拷贝
+          - generic [ref=f7e743]: 第 3 站 · 未学
+        - generic [ref=f7e744] [cursor=pointer]:
+          - generic [ref=f7e747]: 手写 Promise/A+
+          - generic [ref=f7e748]: 第 4 站 · 未学
+        - generic [ref=f7e749] [cursor=pointer]:
+          - generic [ref=f7e752]: 手写简易打包器
+          - generic [ref=f7e753]: 第 5 站 · 未学
+        - generic [ref=f7e754] [cursor=pointer]:
+          - generic [ref=f7e757]: mini-React 简化 Fiber reconcile
+          - generic [ref=f7e758]: 第 6 站 · 未学
+        - generic [ref=f7e759] [cursor=pointer]:
+          - generic [ref=f7e762]: mini-Vue 响应式（effect/ref）
+          - generic [ref=f7e763]: 第 7 站 · 未学
+        - generic [ref=f7e764] [cursor=pointer]:
+          - generic [ref=f7e767]: mini-Vue 虚拟 DOM 与 diff
+          - generic [ref=f7e768]: 第 8 站 · 未学
+        - generic [ref=f7e769] [cursor=pointer]:
+          - generic [ref=f7e772]: React Hooks 链表实现源码导读
+          - generic [ref=f7e773]: 第 9 站 · 未学
+        - generic [ref=f7e774] [cursor=pointer]:
+          - generic [ref=f7e777]: React 调度机制源码导读
+          - generic [ref=f7e778]: 第 10 站 · 未学
+        - generic [ref=f7e779] [cursor=pointer]:
+          - generic [ref=f7e782]: Vue3 响应式源码导读
+          - generic [ref=f7e783]: 第 11 站 · 未学
+        - generic [ref=f7e784] [cursor=pointer]:
+          - generic [ref=f7e787]: 跨端适配方案（rpx/rem/vw/安全区）
+          - generic [ref=f7e788]: 第 1 站 · 未学
+        - generic [ref=f7e789] [cursor=pointer]:
+          - generic [ref=f7e792]: 跨端场景下的性能优化
+          - generic [ref=f7e793]: 第 5 站 · 未学
+        - generic [ref=f7e794] [cursor=pointer]:
+          - generic [ref=f7e797]: Electron 基础
+          - generic [ref=f7e798]: 第 2 站 · 未学
+        - generic [ref=f7e799] [cursor=pointer]:
+          - generic [ref=f7e802]: Hybrid 与 WebView 通信
+          - generic [ref=f7e803]: 第 3 站 · 未学
+        - generic [ref=f7e804] [cursor=pointer]:
+          - generic [ref=f7e807]: 小程序架构与双线程模型
+          - generic [ref=f7e808]: 第 4 站 · 未学
+        - generic [ref=f7e809] [cursor=pointer]:
+          - generic [ref=f7e812]: React Native 桥机制概览
+          - generic [ref=f7e813]: 第 6 站 · 未学
+        - generic [ref=f7e814] [cursor=pointer]:
+          - generic [ref=f7e817]: Taro/uni-app 编译原理概览
+          - generic [ref=f7e818]: 第 7 站 · 未学
+        - generic [ref=f7e819] [cursor=pointer]:
+          - generic [ref=f7e822]: Core Web Vitals 核心指标
+          - generic [ref=f7e823]: 第 2 站 · 未学
+        - generic [ref=f7e824] [cursor=pointer]:
+          - generic [ref=f7e827]: 防抖节流性能实践
+          - generic [ref=f7e828]: 第 3 站 · 未学
+        - generic [ref=f7e829] [cursor=pointer]:
+          - generic [ref=f7e832]: 首屏性能优化
+          - generic [ref=f7e833]: 第 1 站 · 未学
+        - generic [ref=f7e834] [cursor=pointer]:
+          - generic [ref=f7e837]: 懒加载与代码分割
+          - generic [ref=f7e838]: 第 4 站 · 未学
+        - generic [ref=f7e839] [cursor=pointer]:
+          - generic [ref=f7e842]: 前端单元测试
+          - generic [ref=f7e843]: 第 5 站 · 未学
+        - generic [ref=f7e844] [cursor=pointer]:
+          - generic [ref=f7e847]: 跨端与性能场景面试题精讲
+          - generic [ref=f7e848]: 第 1 站 · 未学
+        - generic [ref=f7e849] [cursor=pointer]:
+          - generic [ref=f7e852]: 工程化与浏览器高频面试题精讲
+          - generic [ref=f7e853]: 第 2 站 · 未学
+        - generic [ref=f7e854] [cursor=pointer]:
+          - generic [ref=f7e857]: 框架双栈高频面试题精讲
+          - generic [ref=f7e858]: 第 3 站 · 未学
+        - generic [ref=f7e859] [cursor=pointer]:
+          - generic [ref=f7e862]: JS 与 CSS 高频面试题精讲
+          - generic [ref=f7e863]: 第 4 站 · 未学
+      - generic [ref=f7e864]:
+        - generic [ref=f7e865]: 未学
+        - generic [ref=f7e867]: 进行中
+        - generic [ref=f7e869]: 已完成
+        - generic [ref=f7e871]: — 细线为前置依赖
+    - generic [ref=f7e872]:
+      - heading "📌 今日该复习 今天没有到期卡片" [level=3] [ref=f7e873]
+      - paragraph [ref=f7e874]:
+        - text: 复习队列空空如也。做完知识点页的例题，或到
+        - link "复习页" [ref=f7e875] [cursor=pointer]:
+          - /url: "#/review"
+        - text: 翻卡后，到期卡片会出现在这里。
+  - contentinfo [ref=f7e443]: 纯静态学习站 · 学习进度仅保存在你的浏览器（localStorage）

@@ -1,0 +1,51 @@
+{
+  "topic": "s2-ts-generics",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小秋定义了带约束的泛型函数 function logLen<T extends { length: number }>(x: T) { console.log(x.length) }。她依次尝试了下面四次调用，哪一次会被 TypeScript 在编译期直接标红？",
+      "options": [
+        { "key": "A", "text": "logLen('hello') —— 传一个字符串" },
+        { "key": "B", "text": "logLen([1, 2, 3]) —— 传一个数组" },
+        { "key": "C", "text": "logLen(123) —— 传一个数字" },
+        { "key": "D", "text": "logLen({ length: 0 }) —— 传一个带 length 字段的对象" }
+      ],
+      "answer": "C",
+      "explanation": "约束 T extends { length: number } 要求传入的值必须有 length 属性；string、数组、带 length 的对象都满足，唯独 number 没有 length 属性，编译期直接报错。",
+      "perOption": {
+        "A": "错。字符串有 length 属性，满足约束，可以正常传入。",
+        "B": "错。数组也有 length 属性，满足约束，可以正常传入。",
+        "C": "对。number 类型没有 length 属性，不满足 extends 约束，编译期被拦截。",
+        "D": "错。这个对象字面量自带 length: 0，恰好满足约束，可以传入。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "multi",
+      "stem": "小贝把同一个「原样返回」函数写了两个版本：any 版 function echoA(x: any): any { return x } 和泛型版 function echoB<T>(x: T): T { return x }。关于这两个版本，下面哪些说法是正确的？",
+      "options": [
+        { "key": "A", "text": "调用 echoB(true) 后，返回值的类型是 boolean，只能点出布尔方法" },
+        { "key": "B", "text": "在 echoA 的返回值上调用不存在的方法（如 toFixed）也不会报错，因为 any 关闭了检查" },
+        { "key": "C", "text": "泛型参数必须叫 T，写成 U 或 Item 会编译报错" },
+        { "key": "D", "text": "调用 echoB 时必须手动写 echoB<string>('hi')，否则无法通过编译" }
+      ],
+      "answer": ["A", "B"],
+      "explanation": "泛型版保留了精确的类型信息（T 被推导为实际传入的类型），any 版则放弃了全部检查——这正是泛型存在的意义。泛型参数名只是占位符，且大多数调用可自动推导。",
+      "perOption": {
+        "A": "对。T 被自动推导为 boolean，返回值类型精确，点错方法立刻标红。",
+        "B": "对。any 的返回值也是 any，调用任何方法都放行，错误被推迟到运行时——这正是要避免的。",
+        "C": "错。T 只是约定俗成的名字，U、K、Item 等任何合法标识符都可以。",
+        "D": "错。TypeScript 能从实参自动推导 T，绝大多数调用无需手写类型参数。"
+      }
+    },
+    {
+      "id": "q3",
+      "type": "fill",
+      "stem": "补全代码：给泛型 T 加上「必须有 length 属性」的约束——function logLen<T ____ { length: number }>(x: T) { }。（横线处填一个英文关键字）",
+      "answer": ["extends"],
+      "accept": [["extends"]],
+      "explanation": "泛型约束用 extends 关键字：T extends { length: number } 表示 T 必须满足这个结构，函数体内才能放心访问 x.length。"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "topic": "s3-vue-reactivity",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小陈做了一个计数器：点击按钮执行 count.value++，紧接着写 console.log(document.querySelector('#num').innerText) 想确认页面数字，结果打印出来的永远是旧值。为什么？",
+      "options": [
+        { "key": "A", "text": "count.value++ 是异步的，数字本身还没加成功" },
+        { "key": "B", "text": "Vue 的 DOM 更新是异步批处理的：修改数据只标记待更新，真实渲染在微任务里执行；想拿更新后的 DOM，要用 nextTick 包住读取代码" },
+        { "key": "C", "text": "因为没有用 watch 监听 count，DOM 根本不会更新" },
+        { "key": "D", "text": "innerText 有浏览器缓存，改成 textContent 就能拿到新值" }
+      ],
+      "answer": "B",
+      "explanation": "修改响应式数据不会立刻改 DOM：Vue 先标记待更新的组件，等同步代码跑完再在微任务里批量渲染。同步代码紧接着读 DOM，自然还是旧的；用 nextTick 等渲染完成后再读。",
+      "perOption": {
+        "A": "错。count.value++ 是同步完成的，count 本身立刻就是新值；慢的只是 DOM 渲染。",
+        "B": "对。这就是「数据变触发更新，nextTick 等 DOM」的完整含义。",
+        "C": "错。模板渲染本身就依赖 count，不需要额外 watch 也会更新。",
+        "D": "错。textContent 与 innerText 的区别是取值细节，与更新时机无关，拿不到新值的原因是渲染还没执行。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "multi",
+      "stem": "代码评审时，小美对 ref/reactive 的几段写法提出疑问。下列说法哪些正确？",
+      "options": [
+        { "key": "A", "text": "const state = reactive({count: 0}) 后再写 const { count } = state，count 是普通数字，改它不会触发页面更新" },
+        { "key": "B", "text": "ref 包装对象后，.value 拿到的对象内部属性变化也能被追踪，因为对象内部会转成 reactive" },
+        { "key": "C", "text": "shallowRef 只有 .value 整体替换时才触发更新，深层属性改动默认不追踪，可配合 triggerRef 手动触发" },
+        { "key": "D", "text": "reactive('hello') 是给字符串加响应式的正确写法" }
+      ],
+      "answer": ["A", "B", "C"],
+      "explanation": "reactive 解构会断开响应式连接（要用 toRefs）；ref 包对象时内部借助 reactive 实现深层追踪；shallowRef 浅层追踪、triggerRef 手动触发。reactive 只接受对象/数组/Map/Set，包装基本类型请用 ref。",
+      "perOption": {
+        "A": "对。解构出来的 count 是当时的普通值快照，与响应式系统断开了连接。",
+        "B": "对。ref 遇到对象会用 reactive 深层包装，所以 userRef.value.name = 'x' 也能触发更新。",
+        "C": "对。这正是 shallowRef 的定位：省去深层追踪的开销，换整体替换触发 + 手动 triggerRef。",
+        "D": "错。reactive 只接受对象类型，包装基本类型必须用 ref。"
+      }
+    },
+    {
+      "id": "q3",
+      "type": "judge",
+      "stem": "小航说：「既然修改数据后 DOM 是延迟更新的，那 Vue 内部肯定是在每次赋值的时候加了个 setTimeout。」这种说法正确吗？",
+      "answer": false,
+      "explanation": "不正确。Vue 的批处理更新走的是微任务（Promise 队列），不是 setTimeout（宏任务）；而且它不是「每次赋值安排一个定时器」，而是把同一轮里的多次修改合并记账，等同步代码跑完只执行一次真实渲染。微任务的选择保证了渲染在当前同步代码之后、任何宏任务之前完成，时机更早也更可控。"
+    }
+  ]
+}

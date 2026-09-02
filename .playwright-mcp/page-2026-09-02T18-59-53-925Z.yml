@@ -1,0 +1,69 @@
+- generic [active] [ref=f9e1]:
+  - banner [ref=f9e2]:
+    - link "🗺️ 前端学习地图" [ref=f9e3] [cursor=pointer]:
+      - /url: "#/"
+    - navigation "主导航" [ref=f9e4]:
+      - link "地图" [ref=f9e5] [cursor=pointer]:
+        - /url: "#/"
+      - link "复习" [ref=f9e6] [cursor=pointer]:
+        - /url: "#/review"
+      - link "错题本" [ref=f9e7] [cursor=pointer]:
+        - /url: "#/wrong"
+    - generic [ref=f9e9]:
+      - searchbox "全站搜索" [ref=f9e10]: 事件循环
+      - generic [ref=f9e11]:
+        - link "异步与事件循环阶段1 同步让路微任务，一轮宏任务查一次微队列 javascript 事件循环 宏任务" [ref=f9e12] [cursor=pointer]:
+          - /url: "#/t/s1-js-event-loop"
+          - generic [ref=f9e13]: 异步与事件循环阶段1
+          - generic [ref=f9e14]:
+            - text: 同步让路微任务，一轮宏任务查一次微队列
+            - generic [ref=f9e15]: javascript
+            - generic [ref=f9e16]: 事件循环
+            - generic [ref=f9e17]: 宏任务
+        - link "JS 与 CSS 高频面试题精讲阶段8 原理答三句，手写先讲思路再落笔 面试 javascript css" [ref=f9e18] [cursor=pointer]:
+          - /url: "#/t/s8-interview-js-css"
+          - generic [ref=f9e19]: JS 与 CSS 高频面试题精讲阶段8
+          - generic [ref=f9e20]:
+            - text: 原理答三句，手写先讲思路再落笔
+            - generic [ref=f9e21]: 面试
+            - generic [ref=f9e22]: javascript
+            - generic [ref=f9e23]: css
+  - main [ref=f9e24]:
+    - generic [ref=f9e25]:
+      - heading "📕 错题本" [level=2] [ref=f9e26]
+      - button "🔁 一键重做全部" [ref=f9e28] [cursor=pointer]
+    - generic [ref=f9e30]:
+      - generic [ref=f9e31]:
+        - generic [ref=f9e32]: 阶段1
+        - link "CSS 盒模型" [ref=f9e33] [cursor=pointer]:
+          - /url: "#/t/s1-css-box-model"
+        - generic [ref=f9e34]: 2 题待重做
+      - generic [ref=f9e36]:
+        - generic [ref=f9e37]:
+          - generic [ref=f9e38]: 单选
+          - generic [ref=f9e39]: "小李给一个 div 写了 width: 200px; padding: 20px; border: 5px solid #333;（默认 content-box），它在 300px 宽的父容器里放得好好的。今天他把 box-sizing 改成了 border-box，其他样式一个字没动。请问现在这个 div 实际占用的总宽度是多少？"
+        - generic [ref=f9e40]:
+          - button "A 250px：width 永远只是内容区的宽度，总宽 = 200 + 2×20 + 2×5" [ref=f9e41] [cursor=pointer]:
+            - generic [ref=f9e42]: A
+            - generic [ref=f9e43]: 250px：width 永远只是内容区的宽度，总宽 = 200 + 2×20 + 2×5
+          - button "B 200px：border-box 让 width 一路算到 border 外侧，padding 和 border 向内压缩内容区" [ref=f9e44] [cursor=pointer]:
+            - generic [ref=f9e45]: B
+            - generic [ref=f9e46]: 200px：border-box 让 width 一路算到 border 外侧，padding 和 border 向内压缩内容区
+          - button "C 210px：border-box 只把 border 算进 width，padding 仍然额外占位" [ref=f9e47] [cursor=pointer]:
+            - generic [ref=f9e48]: C
+            - generic [ref=f9e49]: 210px：border-box 只把 border 算进 width，padding 仍然额外占位
+          - button "D 还是 250px：box-sizing 只影响 height 方向的计算" [ref=f9e50] [cursor=pointer]:
+            - generic [ref=f9e51]: D
+            - generic [ref=f9e52]: 还是 250px：box-sizing 只影响 height 方向的计算
+      - generic [ref=f9e54]:
+        - generic [ref=f9e55]:
+          - generic [ref=f9e56]: 填空
+          - generic [ref=f9e57]: 快递盒记忆法：盒模型从内到外是 content → ____ → border → ____。（每空填一个英文单词）
+        - generic [ref=f9e58]:
+          - generic [ref=f9e59]:
+            - generic [ref=f9e60]: 第 1 空
+            - textbox "用英文作答" [ref=f9e61]
+            - generic [ref=f9e62]: 第 2 空
+            - textbox "用英文作答" [ref=f9e63]
+          - button "提交" [ref=f9e64] [cursor=pointer]
+  - contentinfo [ref=f9e65]: 纯静态学习站 · 学习进度仅保存在你的浏览器（localStorage）

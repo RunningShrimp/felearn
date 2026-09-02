@@ -1,0 +1,50 @@
+{
+  "topic": "s4-eslint-prettier",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小吴的项目里，ESLint 报错 'isEmpty' is defined but never used，同时同事的 Prettier 每次保存都把他的双引号统一改成单引号。以下对两件工具分工的理解正确的是？",
+      "options": [
+        { "key": "A", "text": "未使用变量属于代码质量问题，归 ESLint 管；引号、缩进属于排版，归 Prettier 管——格式规则应从 ESLint 关掉，避免两者打架" },
+        { "key": "B", "text": "未使用变量也该由 Prettier 顺手清理，ESLint 只负责报格式错误" },
+        { "key": "C", "text": "引号应该继续由 ESLint 管，正确做法是卸载 Prettier 消除冲突" },
+        { "key": "D", "text": "两个工具职责完全重叠，团队二选一即可" }
+      ],
+      "answer": "A",
+      "explanation": "分工口诀：ESLint 管质量，Prettier 管长相。标准配置是用 eslint-config-prettier 关闭 ESLint 中与格式重叠的规则，让质量归 ESLint、格式归 Prettier，两者不打架。",
+      "perOption": {
+        "A": "对。这正是「关掉 ESLint 格式规则 + 全权交给 Prettier」的业界标准做法。",
+        "B": "错。Prettier 是纯格式化工具，不做任何质量判断，永远不会清理未使用变量。",
+        "C": "错。Prettier 在格式化上更专业、配置更少；正确方向是收紧 ESLint 的格式规则，而不是退回全靠 ESLint。",
+        "D": "错。两者职责只在格式上有小部分重叠（可配置消除），质量检查与格式化是互补关系，缺一不可。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "judge",
+      "stem": "小钱说：「Prettier 每次保存都会把代码整理得干干净净，连 == 这类写法也能自动改成 ===，所以装了 Prettier 之后就没必要再装 ESLint 了。」这种说法正确吗？",
+      "answer": false,
+      "explanation": "不正确。Prettier 只做格式化，完全不理解代码语义：把 == 改成 === 属于质量规则（ESLint 的 eqeqeq），Prettier 不会管。同理 no-unused-vars、no-undef、no-eval 等隐患都只有 ESLint 能发现，两者是互补而非替代关系。"
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "stem": "团队要落地「提交前自动检查、不合格代码进不了仓库」，以下做法正确的有哪些？",
+      "options": [
+        { "key": "A", "text": "用 husky 注册 pre-commit 钩子，在 git commit 之前自动执行检查脚本" },
+        { "key": "B", "text": "配合 lint-staged 只对本次改动的文件跑 ESLint 和 Prettier，避免每次提交都全仓库扫描" },
+        { "key": "C", "text": "引入 eslint-config-prettier 关闭 ESLint 中与 Prettier 重叠的格式规则，防止两个工具互相改回去" },
+        { "key": "D", "text": "为了不打断开发心流，平时完全不开检查，等上线前安排专人手动检查一遍" }
+      ],
+      "answer": ["A", "B", "C"],
+      "explanation": "标准的自动化门禁组合：husky 挂 pre-commit 钩子 + lint-staged 只检查改动文件 + eslint-config-prettier 消除格式规则冲突；而「上线前人工检查」既不可靠也不可扩展，恰恰是自动化要替代的做法。",
+      "perOption": {
+        "A": "对。husky 是管理 git 钩子的标准工具，pre-commit 是拦截不合格提交的正确时机。",
+        "B": "对。全仓库扫描会拖慢提交体验，lint-staged 只处理暂存区里的文件，快且够用。",
+        "C": "对。重叠的格式规则会让 ESLint 和 Prettier 互相覆盖，先关闭重叠规则是搭配使用的前提。",
+        "D": "错。人工检查既容易漏又会积压问题；正确思路是把检查前移到保存与提交环节自动化完成。"
+      }
+    }
+  ]
+}

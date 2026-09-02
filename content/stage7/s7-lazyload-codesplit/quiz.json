@@ -1,0 +1,39 @@
+{
+  "topic": "s7-lazyload-codesplit",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小吴的 Vue 后台项目首屏 bundle 有 2.4MB。他把「订单管理」页面改成路由懒加载（组件写成 () => import('./OrderPage.vue')），构建后多出了一个 300KB 的 order.chunk.js。请问用户打开首页时，浏览器对这个 chunk 的行为是？",
+      "options": [
+        { "key": "A", "text": "和主 bundle 一起立即下载，因为它们属于同一个项目" },
+        { "key": "B", "text": "首页不会下载它；只有路由跳到「订单管理」、执行到 import() 时才发起请求下载并执行" },
+        { "key": "C", "text": "浏览器会在空闲时自动把它下载完，页面打开 3 秒内必然就绪" },
+        { "key": "D", "text": "它被内联进了 index.html，不需要额外的网络请求" }
+      ],
+      "answer": "B",
+      "explanation": "动态 import() 让打包器把该页面切成独立 chunk，运行时执行到 import() 这一行才发起网络请求下载并执行——这正是路由级代码分割能省首屏流量的原理。",
+      "perOption": {
+        "A": "错。会被立即下载的是静态 import 的产物；改成动态 import 后它已经不在主包里，主包里只剩一行 () => import(...)。",
+        "B": "对。import() 返回 Promise，执行到才下载，跳转之前用户完全不用为这个页面付流量与带宽。",
+        "C": "错。没有配置 preload/prefetch 预加载指令时，浏览器不会预测性下载；就算配了 prefetch 也是空闲期低优先级尝试，不保证 3 秒内完成。",
+        "D": "错。chunk 是独立的 JS 文件，由运行时的 import() 发请求获取，不会内联进 HTML。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "judge",
+      "stem": "小赵听说懒加载是性能优化标配，于是把首页首屏正中央的轮播大图也加上了 loading=\"lazy\"，觉得还能再省一点流量。这种做法正确吗？",
+      "answer": false,
+      "explanation": "不正确。loading=\"lazy\" 会让浏览器推迟加载视口内与临近的图片，而首屏大图恰恰是用户一进来就要看的内容、通常是 LCP（最大内容绘制）的候选元素，懒加载会把它出现的时间往后推，首屏反而更慢。懒加载的正确对象是「视口外、用户未必会看到」的图片；首屏关键图应该压缩后尽早加载，甚至用 preload 预加载。"
+    },
+    {
+      "id": "q3",
+      "type": "fill",
+      "stem": "小郑要给商品列表页「视口外」的图片做懒加载：最省事的一行写法是 <img src=\"goods.jpg\" ____=\"lazy\">；如果想要更精细的控制（例如距视口还有 200px 就开始加载），就要用 JS 的 ____ 接口异步观察元素进入视口。（每空填一个英文标识符）",
+      "answer": ["loading", "IntersectionObserver"],
+      "accept": [["loading", "Loading"], ["IntersectionObserver", "intersectionObserver", "intersectionobserver", "交叉观察器"]],
+      "explanation": "原生懒加载属性是 loading=\"lazy\"，浏览器自动判断接近视口才加载；IntersectionObserver（交叉观察器）可自定义阈值与根元素，在元素与视口交叉时回调，把占位图换成真实 src，且不像监听 scroll 那样高频占用主线程。"
+    }
+  ]
+}

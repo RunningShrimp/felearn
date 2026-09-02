@@ -1,0 +1,51 @@
+{
+  "topic": "s1-js-this",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小郑写了下面代码，想把狗的名字打印出来，结果控制台输出了 undefined（严格模式下甚至直接报错）。问题出在哪？\n\nconst dog = {\n  name: '旺财',\n  say() { console.log(this.name) }\n}\nconst fn = dog.say\nfn()",
+      "options": [
+        { "key": "A", "text": "say 方法里不能用 this，应该直接写 dog.name" },
+        { "key": "B", "text": "赋值给 fn 后调用变成了孤零零的 fn()，走默认绑定，this 不再是 dog" },
+        { "key": "C", "text": "this 在函数定义时就固定指向 dog，是浏览器 bug" },
+        { "key": "D", "text": "const 声明的对象不能调用方法" }
+      ],
+      "answer": "B",
+      "explanation": "把方法赋值给变量时只带走了函数本身，不带 dog 这个链。fn() 是孤零零调用，走默认绑定（this 指向 window，严格模式下为 undefined），因此读不到 dog 的 name。修复方式：改回 dog.say() 调用，或用 fn = dog.say.bind(dog)。",
+      "perOption": {
+        "A": "错。say 是正常的方法，this 没问题，问题出在调用方式；直接写 dog.name 虽然能歪打正着，但会失去方法复用的意义。",
+        "B": "对。这正是隐式绑定最经典的「赋值丢失」陷阱：this 由调用方式决定，fn() 前面没有对象，就回落到默认绑定。",
+        "C": "错。普通函数的 this 由调用位置决定而非定义位置，行为完全符合规范，不是 bug。",
+        "D": "错。const 只是限制变量不能重新赋值，对象的方法随时可以调用，与 const 无关。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "multi",
+      "stem": "小郑想验证自己的理解，写了 const obj = { name: 'obj', fn() { return this } }。下列哪几种调用方式执行后，返回的 this 就是 obj 本身？",
+      "options": [
+        { "key": "A", "text": "obj.fn()" },
+        { "key": "B", "text": "const f = obj.fn; f()" },
+        { "key": "C", "text": "obj.fn.call(obj)" },
+        { "key": "D", "text": "new obj.fn()" }
+      ],
+      "answer": ["A", "C"],
+      "explanation": "obj.fn() 走隐式绑定指向 obj；call(obj) 显式指定 this 为 obj。赋值后孤零零调用走默认绑定；new 调用时 this 被锁定为新建对象，都不是 obj。",
+      "perOption": {
+        "A": "对。隐式绑定：点号前是 obj，this 就是 obj。",
+        "B": "错。链断了，f() 孤零零调用回落默认绑定，this 指向 window（严格模式 undefined）。",
+        "C": "对。显式绑定优先于隐式，call 把 this 明确指定为 obj，结果一致。",
+        "D": "错。new 的优先级最高，this 指向 new 刚创建的全新空对象，而不是 obj。"
+      }
+    },
+    {
+      "id": "q3",
+      "type": "judge",
+      "stem": "小钱说：「箭头函数写起来更短，this 又稳定，所以对象的方法都应该用箭头函数来定义。」这种说法正确吗？",
+      "answer": false,
+      "explanation": "不正确。箭头函数没有自己的 this，它引用定义处外层作用域的 this——对象字面量这层外层通常是全局，所以箭头函数当对象方法时 this.name 读的是全局的，不是对象自身的。需要 this 指向对象的场景（普通对象方法、原型方法）应该用方法简写/普通函数；箭头函数适合的是回调里想沿用外层 this 的场景。",
+      "perOption": {}
+    }
+  ]
+}

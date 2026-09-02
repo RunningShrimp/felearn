@@ -1,0 +1,51 @@
+{
+  "topic": "s3-pinia",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小吴从 Vuex 迁移到 Pinia，发现在组件里直接写 cart.items.push(newItem) 改 store 的 state，页面照样同步更新，DevTools 里也能看到这次变更记录，而他一行 mutation 都没写。为什么在 Pinia 里这是合法的？",
+      "options": [
+        { "key": "A", "text": "Pinia 的 state 是基于 Proxy 的响应式对象，直接修改就能触发更新，且变更仍会被 DevTools 追踪记录" },
+        { "key": "B", "text": "其实不生效，只是页面恰好刷新掩盖了问题" },
+        { "key": "C", "text": "Pinia 会自动把每次直接修改包装成隐藏的 mutation 提交给 Vuex" },
+        { "key": "D", "text": "因为组件里的 ref 变量和 store 的 state 共享了同一个变量名" }
+      ],
+      "answer": "A",
+      "explanation": "Pinia 砍掉 mutation 是有底气的：state 本身就是 Proxy 响应式对象，读取时登记依赖、修改时触发更新，DevTools 依旧能记录每笔变更。需要收拢业务逻辑（尤其异步）时用 action，但语言层面不再强制走 mutation。",
+      "perOption": {
+        "A": "对。响应式内核保证了直接修改的合法性，mutation 只是历史约束而非技术必需。",
+        "B": "错。页面同步更新正是响应式触发的表现，不是巧合。",
+        "C": "错。Pinia 与 Vuex 无关，也没有隐藏的 mutation 层。",
+        "D": "错。组件拿到的 store 是同一个响应式实例，跟变量名毫无关系。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "multi",
+      "stem": "小郑定义了一个用户 store 并在组件中使用。下列关于 Pinia 写法的说法哪些正确？",
+      "options": [
+        { "key": "A", "text": "选项式写法 defineStore('user', { state: () => ({ name: '' }), ... }) 中，state 必须是返回对象的函数" },
+        { "key": "B", "text": "组合式写法里：ref 当 state、computed 当 getter、普通函数当 action，和 <script setup> 习惯一致" },
+        { "key": "C", "text": "解构时 state 和 getter 要用 storeToRefs 才不丢响应式，action 是普通函数可以直接解构" },
+        { "key": "D", "text": "为了保险，actions 也必须用 storeToRefs 解构，否则会丢失响应式" }
+      ],
+      "answer": ["A", "B", "C"],
+      "explanation": "state 用函数返回对象保证副本独立；组合式写法与 <script setup> 心智一致；解构规则要分家——响应式数据（state/getter）走 storeToRefs，函数（action）直接解构。",
+      "perOption": {
+        "A": "对。和组件 data 必须是函数同理：每次初始化拿到独立副本。",
+        "B": "对。这正是组合式写法对组合式函数友好的原因，store 里还能直接复用 useXxx。",
+        "C": "对。storeToRefs 只处理响应式引用；action 直接从 store 上解构毫无问题。",
+        "D": "错。action 是普通函数，没有响应式可丢；用 storeToRefs 包它反而取不到。"
+      }
+    },
+    {
+      "id": "q3",
+      "type": "fill",
+      "stem": "小吴写 defineStore('cart', () => {...})，其中第一个字符串参数 'cart' 是这个 store 的唯一 ____，DevTools 和调试工具靠它区分不同的 store。（填一个英文单词）",
+      "answer": ["id"],
+      "accept": [["id", "标识", "唯一标识", "名称", "名字", "key"]],
+      "explanation": "defineStore 的第一个参数是 store 的唯一 id：同一 id 在全应用只会存在一个实例（单一数据源），DevTools 面板也按它来分组展示与追踪。"
+    }
+  ]
+}

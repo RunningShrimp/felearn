@@ -1,0 +1,50 @@
+{
+  "topic": "s3-vue-router",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小赵把项目从 hash 模式切换成 createWebHistory。本地开发点击跳转一切正常，部署到服务器后，在首页点击进入 /user/42 也没问题，但在这个地址按 F5 刷新就看到服务器的 404 页面。最可能的原因是什么？",
+      "options": [
+        { "key": "A", "text": "history 模式本来就不支持刷新，只能换回 hash 模式" },
+        { "key": "B", "text": "pushState 改出的 /user/42 是前端画的假地址，刷新时浏览器真的向服务器要这个路径的文件，服务器没有；需要服务端把所有路径兜底回 index.html" },
+        { "key": "C", "text": "路由表里漏写了 /user/42 这条静态路由，补上就好了" },
+        { "key": "D", "text": "服务器的缓存把 index.html 缓存过期了，清缓存即可" }
+      ],
+      "answer": "B",
+      "explanation": "history 模式下前端跳转靠 pushState 只改本地地址不发请求，所以站内点击正常；刷新会让浏览器真正请求 /user/42，服务器没有这个文件就 404。解法是服务端兜底：所有未命中文件的路径都返回 index.html，交给前端路由接管。",
+      "perOption": {
+        "A": "错。history 模式完全支持刷新，只是要求服务端配合兜底，主流网站都是这么部署的。",
+        "B": "对。这正是「hash 改锚点，history 靠服务端兜底」的后半句。",
+        "C": "错。动态路由 /user/:id 已经能匹配 42，路由表没问题，问题出在服务器侧。",
+        "D": "错。和缓存无关，404 是服务器找不到对应文件的真实响应。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "multi",
+      "stem": "小周在给后台管理系统做登录校验：/dashboard 这类页面要求登录后才能进入。关于导航守卫，下列说法哪些正确？",
+      "options": [
+        { "key": "A", "text": "在路由配置里给需要登录的页面写 meta: { requiresLogin: true }，守卫里检查 to.meta 即可" },
+        { "key": "B", "text": "router.beforeEach 在目标组件挂载之前执行，未登录时 return '/login' 就能重定向到登录页" },
+        { "key": "C", "text": "守卫里 return false 可以直接取消这次导航，用户停在原地" },
+        { "key": "D", "text": "router.afterEach 里必须调用 next() 页面才能完成跳转" }
+      ],
+      "answer": ["A", "B", "C"],
+      "explanation": "meta 是路由的自定义标记字段；beforeEach 在组件挂载前执行，返回 '/login' 重定向、返回 false 取消导航。afterEach 在导航完成后被调用，此时跳转已结束，它没有 next 参数，只适合做埋点、改标题这类收尾事。",
+      "perOption": {
+        "A": "对。meta 就是给路由贴标签，守卫按标签分流是标准做法。",
+        "B": "对。「前置」的含义就是进组件之前先安检。",
+        "C": "对。return false 是取消导航；返回一个路径字符串则是重定向。",
+        "D": "错。afterEach 没有 next，能被调用说明导航已经完成了，不需要也不会有放行动作。"
+      }
+    },
+    {
+      "id": "q3",
+      "type": "judge",
+      "stem": "小王说：「hash 模式下，URL 中 # 后面的部分每次变化，浏览器都会拿着新地址向服务器重新发一次请求。」这种说法正确吗？",
+      "answer": false,
+      "explanation": "不正确。# 后面的部分叫锚（fragment），它的变化只在浏览器本地处理，根本不会发到服务器——这正是早期 SPA 选中 hash 模式的原因：改地址不惊动服务器，前端路由随便跳。代价是 URL 里挂着 #，以及 SEO 与分享体验略差；history 模式用 pushState 同样做到本地改地址，还换来干净 URL，但刷新时就要靠服务端兜底了。"
+    }
+  ]
+}

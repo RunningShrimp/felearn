@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="前端学习地图：60 个知识点的交互式学习路径，含动画演示、随堂测验、间隔复习。" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%97%BA%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+    <title>前端学习地图</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#/">🗺️ <span>前端学习地图</span></a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="#/" data-nav="map">地图</a>
+        <a href="#/review" data-nav="review">复习</a>
+        <a href="#/wrong" data-nav="wrong">错题本</a>
+      </nav>
+      <div class="searchbox" id="global-search"></div>
+    </header>
+    <main id="app" class="app-main">
+      <div class="boot-loading">加载中…</div>
+    </main>
+    <footer class="site-foot">纯静态学习站 · 学习进度仅保存在你的浏览器（localStorage）</footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

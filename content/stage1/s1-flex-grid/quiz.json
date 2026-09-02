@@ -1,0 +1,39 @@
+{
+  "topic": "s1-flex-grid",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小周在写一个导航栏：容器里依次是 logo、菜单组、登录按钮，希望 logo 贴最左、按钮贴最右、菜单组在中间。容器已经是 display: flex，最合适的一行代码是？",
+      "options": [
+        { "key": "A", "text": "justify-content: space-between;——主轴上两端贴边、中间均分" },
+        { "key": "B", "text": "align-items: center;——让三个部分上下居中" },
+        { "key": "C", "text": "flex-direction: column;——把内容排成一列" },
+        { "key": "D", "text": "gap: 16px;——给元素之间留出间距就够了" }
+      ],
+      "answer": "A",
+      "explanation": "「两端贴边、中间散开」正是 justify-content: space-between 沿主轴的分配效果；align-items 管的是侧轴（垂直方向），column 会把横排变竖排，gap 只负责间距不管位置。",
+      "perOption": {
+        "A": "对。space-between 把第一个子项贴主轴起点、最后一个贴终点、中间均分剩余空间，正合导航栏需求。",
+        "B": "错。align-items 沿侧轴（默认竖直）对齐，解决的是「上下居中」，管不了左右分布。",
+        "C": "错。column 把主轴换成竖直方向，logo/菜单/按钮会变成上下叠放，与导航栏需求相反。",
+        "D": "错。gap 只在子项之间插入固定间距，三个元素仍挤在容器起点，不会两端对齐。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "judge",
+      "stem": "小李把 flex-direction 从 row 改成 column 之后，发现 justify-content「突然变成控制上下位置了」。他发现的现象是正常现象吗？",
+      "answer": true,
+      "explanation": "是正常现象。justify-content 永远控制主轴：row 时主轴水平、column 时主轴变竖直，所以它「变成管上下」正是主轴换向的表现。如果此时误改成 align-items（管侧轴），反而会把对齐改错。记住「justify 管主轴、align 管侧轴」，而不是死记「justify 管水平」。"
+    },
+    {
+      "id": "q3",
+      "type": "fill",
+      "stem": "小郑用 Grid 做卡片栅格：grid-template-columns: 1fr 2fr ____;想把剩余空间按 1:2:1 分给三列（用英文写出第三列的值）",
+      "answer": ["1fr"],
+      "accept": [["1fr", "1FR"]],
+      "explanation": "fr 是 fraction（份数）单位：1fr 2fr 1fr 表示剩余空间按 1:2:1 分配，第三列与第一列等宽、中间列是它们的两倍。"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "topic": "s2-cors",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小林在 https://shop.example 页面里用 fetch 请求 https://api.example/order，方法为 POST，Content-Type 是 application/json，还带了自定义头 X-Token。在 Network 面板里，他会先看到浏览器发出哪个请求？",
+      "options": [
+        { "key": "A", "text": "直接发出 POST 请求，等服务器响应后再决定要不要把数据交给页面" },
+        { "key": "B", "text": "先自动发一个 OPTIONS 预检请求，服务器点头后才发真正的 POST" },
+        { "key": "C", "text": "先发一个 GET 探路，确认接口可达后再升级成 POST" },
+        { "key": "D", "text": "浏览器直接拒绝，一个请求都不会发出去" }
+      ],
+      "answer": "B",
+      "explanation": "POST + application/json + 自定义头，占了两条非简单请求特征，浏览器会先自动发 OPTIONS 预检，拿到 Access-Control-Allow-* 许可后才发真实请求。",
+      "perOption": {
+        "A": "错。这是简单请求的待遇；JSON 类型的 Content-Type 加自定义头已经不满足简单请求条件。",
+        "B": "对。非简单请求触发预检：浏览器先替你发 OPTIONS 询问服务器允不允许，通过后才发 POST。",
+        "C": "错。预检用的是 OPTIONS 方法，不存在「GET 探路再升级」这种机制。",
+        "D": "错。跨域请求默认是发得出去的，浏览器只是在预检不通过时拦下真实请求或扣住响应。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "judge",
+      "stem": "后端小陈在日志里明明看到了前端发出的跨域 GET 请求（还处理成功了），前端却报 CORS 错误拿不到数据。他据此断定：「同源策略把请求拦住了，请求根本没发出去。」这个判断对吗？",
+      "answer": false,
+      "explanation": "不对。对简单请求而言，浏览器并不拦截发送——请求确实发出去了，服务器也可能正常处理（所以日志里有记录）；被拦下的是「响应的读取权」：浏览器发现响应没带 Access-Control-Allow-Origin 许可，就不把响应交给页面的 JS。这也解释了为什么 CORS 的钥匙握在服务端的响应头里。"
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "stem": "阿花的页面用 fetch 请求接口时设置了 credentials: 'include' 要携带 cookie，后端已经返回 Access-Control-Allow-Origin: *，但浏览器仍然报 CORS 错误。最可能的原因是什么？",
+      "options": [
+        { "key": "A", "text": "带凭证的请求不允许 Access-Control-Allow-Origin 为 *，必须写具体域名并加 Access-Control-Allow-Credentials: true" },
+        { "key": "B", "text": "cookie 太大超过浏览器限制，请求头被截断导致校验失败" },
+        { "key": "C", "text": "fetch 必须改成同步请求才能携带 cookie" },
+        { "key": "D", "text": "GET 请求天生不能带 cookie，必须换成 POST" }
+      ],
+      "answer": "A",
+      "explanation": "当请求携带凭证（cookie）时，Access-Control-Allow-Origin 不能用通配符 *，必须回具体来源，并额外带 Access-Control-Allow-Credentials: true，浏览器才把响应交给页面。",
+      "perOption": {
+        "A": "对。这是 CORS 最常见的坑：凭证模式与通配符互斥，服务端两处都要改。",
+        "B": "错。请求头过大会报别的错误，和 CORS 校验无关。",
+        "C": "错。fetch 本身就是异步的，浏览器早已不支持同步 XHR，这与凭证无关。",
+        "D": "错。任何方法都能携带 cookie，方法类型与 cookie 携带无关。"
+      }
+    }
+  ]
+}

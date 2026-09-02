@@ -1,0 +1,50 @@
+{
+  "topic": "s5-handwrite-promise",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小陈手写 Promise 时偷了个懒：then 里不创建新 Promise，而是把回调挂到自己身上并 return this。他运行 p.then(f1).then(f2)（f1 返回了一个新值）时，最可能出现什么结果？",
+      "options": [
+        { "key": "A", "text": "f1 的返回值传不到 f2，f2 拿到的是 f1 执行前那个旧值" },
+        { "key": "B", "text": "完全正常，只是少创建了一个对象，还省了内存" },
+        { "key": "C", "text": "f2 会先于 f1 执行，输出顺序颠倒" },
+        { "key": "D", "text": "解析器立刻抛出 TypeError，代码一行都跑不了" }
+      ],
+      "answer": "A",
+      "explanation": "then 返回新 Promise 才能让「本环回调的返回值」成为「下一环回调的输入」；返回 this 时两环注册在同一个对象上，值无法交接，f2 只能拿到最初的旧值。",
+      "perOption": {
+        "A": "对。链条上每个 then 操作的都是同一个状态机，f1 的产出没有新 Promise 来承载，交接就断了——这正是「then 必须返回新 Promise」的原因。",
+        "B": "错。语法上能跑，但语义已经崩了：链式调用的值传递全靠新 Promise 承载，省这一点内存毫无意义。",
+        "C": "错。回调的执行顺序由注册先后与状态时机决定，return this 并不会让后注册的回调先执行。",
+        "D": "错。按规范只有在「resolvePromise 解析到 x === p2」这种自引用场景才会抛 TypeError；return this 的直接后果是值传递断裂，而不是立刻报错。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "multi",
+      "stem": "团队 review 小李的手写 Promise 代码，下列哪些写法是 Promises/A+ 规范要求、必须保留的？（多选）",
+      "options": [
+        { "key": "A", "text": "resolve 之后再调用 reject，要直接忽略，状态保持 fulfilled" },
+        { "key": "B", "text": "then 没传成功回调时，用 v => v 兜底，让值原样穿到下一环" },
+        { "key": "C", "text": "then 里把回调的结果写回当前 Promise 自己的 state，以省掉新对象" },
+        { "key": "D", "text": "then 的回调要用 queueMicrotask 包一层，异步执行" }
+      ],
+      "answer": ["A", "B", "D"],
+      "explanation": "三态不可逆（A）、值穿透（B）、回调异步执行（D）都是规范要求；C 违反「then 必须返回新 Promise」的核心规则，会让链式调用的值传递失效。",
+      "perOption": {
+        "A": "对。状态只能单向流转一次，凝固后的任何 resolve/reject 调用都必须无效。",
+        "B": "对。缺省回调 v => v 实现值穿透，是空 then 也能续链的关键。",
+        "C": "错。这是典型的「return this」式错误：每个 then 必须返回新 Promise，回调结果交给新 Promise 而不是写回自己。",
+        "D": "对。规范要求 then 回调在平台代码（微任务）中执行，即使 Promise 已经有结果。"
+      }
+    },
+    {
+      "id": "q3",
+      "type": "judge",
+      "stem": "小王验收同事的手写实现时说：「catch(fn) 在规范里是一个独立机制，必须单独实现一套错误处理流程，不能只是 then 的简写。」这种说法正确吗？",
+      "answer": false,
+      "explanation": "不正确。错误能「沿链冒泡到最近的 catch」，靠的是每一环缺省的失败回调 e => { throw e } 把错误不断抛给下一环；catch(fn) 本质就是 this.then(null, fn) 的语法糖，不需要独立的错误处理流程。"
+    }
+  ]
+}

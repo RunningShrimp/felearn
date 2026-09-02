@@ -1,0 +1,50 @@
+{
+  "topic": "s5-react-hooks-source",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小林的 Counter 组件里依次调了 useState(count)、useState(name)、useEffect(…)。第二次渲染时，第二个 useState 是怎么拿到上一次的 name 值的？",
+      "options": [
+        { "key": "A", "text": "靠传入的初始值：只要初始值不变，每次渲染都能恢复出同一个值" },
+        { "key": "B", "text": "按调用顺序走到 fiber.memoizedState 链表的第 2 个节点，读它身上存的 memoizedState" },
+        { "key": "C", "text": "靠变量名匹配：React 记住了 name 这个名字，按名字找回旧值" },
+        { "key": "D", "text": "从链表里随便取一个还没被本次渲染消费的空闲节点" }
+      ],
+      "answer": "B",
+      "explanation": "hook 节点按调用顺序挂在 fiber.memoizedState 链表上，更新帧用一个游标从链表头开始按序走：第 N 个 useState 对第 N 个节点。初始值只在 mount 帧生效，变量名（编译后也不可靠）完全不参与匹配。",
+      "perOption": {
+        "A": "错。初始值只在首帧建节点时用一次，更新帧传入什么都会被忽略，真值存在链表节点里。",
+        "B": "对。React 不认识变量名，只认『第几个调用』——这正是它要求每次渲染调用顺序必须一致的原因。",
+        "C": "错。源码编译打包后变量名可能被压缩改名，hook 机制从设计上就不依赖名字，只依赖调用顺序。",
+        "D": "错。链表分配是严格按序的，没有『空闲节点随手取』的机制；那样状态会随每次渲染随机串位。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "judge",
+      "stem": "小周说：「把 useState 写进 if 里确实有风险，但只要 if 的两个分支里 hook 的总数一样多，就不会出问题。」这种说法正确吗？",
+      "answer": false,
+      "explanation": "不正确。hook 是按『调用顺序』逐位对齐的，不只是数量：两个分支即使总数相同，只要调用顺序不同（比如分支一先 useState 后 useEffect，分支二先 useEffect 后 useState），游标和节点照样错位，状态会互相串。规则是每次渲染的 hook 调用序列必须完全一致。"
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "stem": "团队代码评审中，小郑提交了下面四种写法。请问哪些符合 Hooks 的调用规则（可能不止一个正确选项）？",
+      "options": [
+        { "key": "A", "text": "在函数组件的顶层（没有任何 if/循环包裹）调用 useState" },
+        { "key": "B", "text": "在自定义 Hook useToggle 的顶层调用 useState，再在多个组件的顶层调用 useToggle" },
+        { "key": "C", "text": "在按钮的 onClick 回调函数里调用 useState 来新增一个状态" },
+        { "key": "D", "text": "在 useEffect 的回调函数里再调用一个 useState" }
+      ],
+      "answer": ["A", "B"],
+      "explanation": "合法的前提是：hook 只能在『渲染函数组件』这个时机、按稳定顺序调用。组件顶层和自定义 Hook 顶层都满足；事件回调与 useEffect 回调都不属于渲染期，在里面调 hook 会导致调用序列无法保证逐次一致，React 直接报 Invalid hook call。",
+      "perOption": {
+        "A": "对。顶层调用保证每次渲染的 hook 调用顺序完全一致，链表能逐位对齐。",
+        "B": "对。自定义 Hook 本质是把『一串 hook 调用』封装起来，组件每次渲染调用它的位置固定，顺序依然稳定；且每个组件在各自 fiber 链表上建自己的节点，状态互不共享。",
+        "C": "错。onClick 在事件阶段执行，不是渲染期；此时 dispatcher 没有对准 fiber，且这类调用无法纳入渲染期的调用序列，React 抛 Invalid hook call。",
+        "D": "错。useEffect 的回调在提交渲染之后异步执行，同样不在渲染期，不能在里面调用任何 hook。"
+      }
+    }
+  ]
+}

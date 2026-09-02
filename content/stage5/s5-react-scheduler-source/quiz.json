@@ -1,0 +1,39 @@
+{
+  "topic": "s5-react-scheduler-source",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小吴用 React 18 做了一个大表格页面：点击「重算全部数据」会触发一次约 200ms 的渲染，他用 startTransition 把这次更新包成了过渡任务。测试时发现：过渡渲染进行到一半时在搜索框打字，输入依然跟手。输入不被卡住的主要原因是？",
+      "options": [
+        { "key": "A", "text": "过渡渲染被移到了 Web Worker 线程，主线程全程空闲" },
+        { "key": "B", "text": "调度器按 lane 优先级排序：输入更新优先级更高直接插队；过渡渲染被切成 5ms 左右的切片，时间片到期就让出主线程" },
+        { "key": "C", "text": "过渡渲染在开始前就被彻底丢弃，等用户停止输入 3 秒后才从零重新渲染" },
+        { "key": "D", "text": "输入框是原生控件，浏览器对它做了特殊优化，不经过 JS 主线程" }
+      ],
+      "answer": "B",
+      "explanation": "调度器用 lane 位掩码比较任务优先级，输入这类用户交互优先级最高可插队；低优先级的过渡渲染被时间切片（约 5ms 一段）驱动，片间让出主线程，浏览器得以处理输入事件。过渡渲染是『暂停可续跑』，不是丢弃。",
+      "perOption": {
+        "A": "错。React 的渲染始终在主线程，没有 Web Worker 渲染机制；流畅靠切片调度，不靠换线程。",
+        "B": "对。优先级插队 + 时间切片让出，正是调度器两大机制；过渡渲染中断后从 workInProgress 续跑，不是重头再来。",
+        "C": "错。过渡渲染是可中断、可恢复的；被抢占的更新最多因等待过久被『过期提升』，不存在『丢弃后从零重渲』的机制。",
+        "D": "错。输入事件照样走主线程派发；跟手正是因为主线程没被长任务占死。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "judge",
+      "stem": "小郑读技术博客后总结：「React 的时间切片用的是 setTimeout(fn, 0) 实现让出，因为它写起来最简单、兼容性最好。」这种说法正确吗？",
+      "answer": false,
+      "explanation": "不正确。React 18 的切片续跑用的是 MessageChannel 发宏任务（port.postMessage → onmessage）。setTimeout 有两个硬伤：嵌套调用超过 5 层后最小间隔被强制钳到 4ms，切片越密集被拖慢越明显，且精度不稳；MessageChannel 的消息宏任务没有这个延迟下限，让出后能更早续跑。微任务（Promise.then）也不行——它在当前宏任务后立刻清空，浏览器连渲染机会都没有，等于没让路。"
+    },
+    {
+      "id": "q3",
+      "type": "fill",
+      "stem": "小吴在源码里读到注释「lanes are bit-fields representing sets of pending priority levels」。填空（英文作答）：React 18 用 ____ 模型（一个英文单词，本义是『车道』）表示优先级集合；切片续跑的宏任务由浏览器 API ____（接口名，一个英文词组）派发。",
+      "answer": ["lane", "MessageChannel"],
+      "accept": [["lane", "lanes", "车道"], ["MessageChannel", "messageChannel", "messagechannel"]],
+      "explanation": "lane 模型：31 位二进制，每一位是一条优先级车道，用 | 合并、& 取交集；切片续跑用 MessageChannel 的 port.postMessage 触发 onmessage 宏任务，避开 setTimeout 的 4ms 嵌套钳制延迟。"
+    }
+  ]
+}

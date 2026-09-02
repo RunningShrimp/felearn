@@ -1,0 +1,44 @@
+{
+  "topic": "s6-hybrid-webview",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小周负责的 iOS App 里，H5 页面用 URL scheme 拦截方案与原生通信。业务升级后每秒要发几十条长消息，实测发现部分消息丢失。最合理的改造方案是？",
+      "options": [
+        { "key": "A", "text": "把每条消息压缩得足够短，就不会丢了" },
+        { "key": "B", "text": "改用原生注入 API（如 WKScriptMessageHandler 的消息通道），不再靠拦截 URL 传消息" },
+        { "key": "C", "text": "让 H5 用定时器把每条消息不停重发，直到成功为止" },
+        { "key": "D", "text": "改用 Android 手机测试，iOS 的问题可以先放着" }
+      ],
+      "answer": "B",
+      "explanation": "URL scheme 拦截本质是「借请求传消息」：消息走 URL 有长度限制，高频触发（改 iframe.src/location.href）时还有丢失风险。注入 API（原生向 window 注入对象 / messageHandlers 通道）不走 URL、无长度限制，是高频长消息场景的正确选型。",
+      "perOption": {
+        "A": "错。压缩只能缓解长度限制，丢消息的根源是高频触发机制不可靠，压短治标不治本。",
+        "B": "对。注入 API 是原生提供的正式消息通道，不经过 URL，天然规避长度限制与丢失问题。",
+        "C": "错。无脑重发既掩盖了机制缺陷，又进一步推高通信频率，消息堆积反而更乱。",
+        "D": "错。这是 WebView 通信机制的平台性问题，换设备测试解决不了方案选型错误。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "sort",
+      "stem": "小郑在梳理 JSBridge 一次调用闭环的笔记，请把下面四个步骤按正确的时间顺序排列。",
+      "items": [
+        { "key": "a", "text": "原生解析调用并执行对应原生能力（如启动相机拍照）" },
+        { "key": "b", "text": "H5 登记回调并领取编号 cb_7，通过 Bridge 发起调用" },
+        { "key": "c", "text": "原生通过 evaluateJavascript 执行 window.__cb.cb_7(结果)" },
+        { "key": "d", "text": "H5 中 cb_7 对应的回调被执行，页面拿到结果" }
+      ],
+      "answer": ["b", "a", "c", "d"],
+      "explanation": "闭环顺序是：先登记回调领编号并发起调用（b）→ 原生解析并执行能力（a）→ 原生凭编号用 evaluateJavascript 回话（c）→ H5 的回调被唤醒拿到结果（d）。回调 id 是把「发起」与「结果」两段对上号的关键。"
+    },
+    {
+      "id": "q3",
+      "type": "judge",
+      "stem": "新来的实习生说：「WebView 里的 H5 页面天然就可以调用 App 的所有原生能力。」这种说法正确吗？",
+      "answer": false,
+      "explanation": "不正确。H5 只能通过 JSBridge 调用原生「显式暴露出来」的方法，且原生侧必须做域名白名单与鉴权校验——否则恶意页面混进 WebView 也能调起支付、读取敏感信息。Bridge 暴露面越小、校验越严，Hybrid 才越安全。"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "topic": "s5-vue3-reactivity-source",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "面试场景：面试官问小周——「某个 effect 里有个 if 分支：ok 为 true 时读了 state.a，ok 翻转为 false 后只读 state.b。如果响应式系统不做依赖清理（cleanup），接下来会发生什么？」",
+      "options": [
+        { "key": "A", "text": "state.a 的依赖集合里还挂着这个 effect，之后修改 a 仍会触发它重跑一次——重跑结果与上次相同，纯属多余更新" },
+        { "key": "B", "text": "Proxy 会自动检测到分支条件变化，解除 effect 对 a 的订阅" },
+        { "key": "C", "text": "没有影响，因为 effect 重跑时 track 会覆盖旧依赖，a 的记录自动消失" },
+        { "key": "D", "text": "这个 effect 会被垃圾回收器自动回收，问题不存在" }
+      ],
+      "answer": "A",
+      "explanation": "没有 cleanup 时依赖只增不减：effect 首次执行把 a 记进名单，分支翻转后 a 不再被读，但旧登记仍在，改 a 依旧触发无意义的重跑。所以源码的 ReactiveEffect.run 会先 cleanupEffect 清空旧依赖、再按本次实际读取重新收集——「先清再收」。",
+      "perOption": {
+        "A": "对。依赖残留是分支场景的经典问题，cleanupEffect 的存在意义就是每次重跑前把旧名单摘干净。",
+        "B": "错。Proxy 只拦截属性的读写，它不知道也不关心 effect 里的 if 分支逻辑，没有任何自动解除订阅的机制。",
+        "C": "错。track 只会往集合里加（Set.add），从不会主动删；没有 cleanup 的显式清理，a 的旧记录会一直留着。",
+        "D": "错。effect 仍被 reactive 属性的依赖集合强引用着，不会被回收——这正是残留依赖还能源源不断触发它的原因。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "multi",
+      "stem": "小吴读完了 @vue/reactivity（~3.4）的五个核心文件，向同事复述了几条「源码事实」。其中说法正确的有哪些？",
+      "options": [
+        { "key": "A", "text": "reactive.ts 用 WeakMap（proxyMap）缓存原对象到代理的映射，保证对同一对象多次调用 reactive 返回同一个代理" },
+        { "key": "B", "text": "effect.ts 用 effectStack（栈）维护「当前活跃副作用」，因此嵌套 effect 内层执行完后外层仍能正确接管依赖收集" },
+        { "key": "C", "text": "ref.ts 的依赖集合和 reactive 一样存在全局 targetMap 里，按字符串 value 这个键索引" },
+        { "key": "D", "text": "trigger 时会把依赖集合拷贝一份再遍历，避免遍历过程中 effect 重跑又修改同一个集合" }
+      ],
+      "answer": ["A", "B", "D"],
+      "explanation": "proxyMap 缓存是 reactive.ts 的正确性基石；effectStack 支持嵌套；trigger 拷贝集合防边遍历边改。而 ref 的依赖直接挂在 RefImpl 实例自己的 dep 属性上，根本不进 targetMap——targetMap 只服务被 Proxy 代理的对象。",
+      "perOption": {
+        "A": "对。没有这个缓存，reactive(reactive(obj)) 会造出两个不同代理，依赖被拆到两个壳上，trigger 就不完整了。",
+        "B": "对。进入 run 压栈、退出弹栈，activeEffect 永远指向栈顶——这正是手写版单槽位做不到的嵌套支持。",
+        "C": "错。RefImpl 是普通对象（靠 getter/setter 拦截 .value），没有走 Proxy，targetMap 自然没有它的份；它的 dep 集合就挂在实例自身上。",
+        "D": "对。effect 重跑过程中可能再次 track/trigger 改动这个集合，先拷贝再遍历是防御「遍历时集合被修改」的标准做法。"
+      }
+    },
+    {
+      "id": "q3",
+      "type": "judge",
+      "stem": "小郑读源码后感叹：「Vue3 里读取一个尚不存在的属性（比如 state.newKey 还没被赋值过），Proxy 的 get 也能捕获这次访问并完成依赖收集；之后新增这个属性时 set 又会触发更新。」他说的对吗？",
+      "answer": true,
+      "explanation": "对。Proxy 拦截的是「对对象的一切键访问」，而不是像 Object.defineProperty 那样只能劫持初始化时就存在的键：读取不存在的键同样走进 get 陷阱完成 track，之后写入新键走进 set 陷阱触发 trigger——所以 Vue3 能原生感知属性的新增与删除，Vue2 需要 $set/$delete 就是因为 defineProperty 做不到这一点。"
+    }
+  ]
+}

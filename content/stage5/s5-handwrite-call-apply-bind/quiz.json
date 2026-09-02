@@ -1,0 +1,50 @@
+{
+  "topic": "s5-handwrite-call-apply-bind",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小周写了一段代码：const intro = function (city) { return this.name + ' 来自 ' + city }；const user = { name: '阿珍' }；const fn = intro.bind(user, '杭州')；然后调用 fn('西湖区')。控制台会打印什么？",
+      "options": [
+        { "key": "A", "text": "阿珍 来自 杭州：bind 预设的参数排在前面，后传入的 '西湖区' 只是多余的第二个实参" },
+        { "key": "B", "text": "阿珍 来自 西湖区：调用时新传的参数会覆盖 bind 预设的同位置参数" },
+        { "key": "C", "text": "undefined 来自 杭州：bind 返回的新函数已经丢失了 this" },
+        { "key": "D", "text": "直接报错：bind 预设过参数后再传参会发生参数冲突" }
+      ],
+      "answer": "A",
+      "explanation": "bind 的参数规则是「预设在前、调用时拼接在后」：[...presetArgs, ...laterArgs]，所以 city 拿到的是预设的 '杭州'，'西湖区' 落在没人接收的第二个参数位上。",
+      "perOption": {
+        "A": "对。手写 bind 里 [...presetArgs, ...laterArgs] 的拼接顺序正是如此，预设参数永远占前面的位置。",
+        "B": "错。bind 的预设参数不会被后来的参数覆盖，只会顺延往后排，这是新手最常见的误解。",
+        "C": "错。绑定 this 恰恰是 bind 的本职，新函数闭包里一直记着 user，this.name 能正常取到 '阿珍'。",
+        "D": "错。参数拼接是静默的，多余的参数被忽略，不会报错——JS 对多余实参一向宽容。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "multi",
+      "stem": "代码评审小吴的手写 myBind，下列哪些做法是必要且正确的？（多选）",
+      "options": [
+        { "key": "A", "text": "返回一个新函数，把 thisArg 与预设参数存进闭包，而不是立刻执行原函数" },
+        { "key": "B", "text": "用 this instanceof bound 判断：被 new 调用时让 this 指向新实例（new 优先）" },
+        { "key": "C", "text": "把 bound.prototype 接到原函数的原型链上，保证 new bound() 仍是原函数的实例" },
+        { "key": "D", "text": "在 bind 里直接 fn.call(thisArg) 执行一次并返回结果，确保 this 一定换成功" }
+      ],
+      "answer": ["A", "B", "C"],
+      "explanation": "bind 的三大要点：返回新函数不执行（A）、new 优先判断（B）、保持原型链（C）；D 完全违背 bind 的语义——bind 从不主动执行函数。",
+      "perOption": {
+        "A": "对。bind 与 call 的分水岭就在这里：闭包保存状态、延后到真正调用时才执行。",
+        "B": "对。没有这个判断，new bound() 创建的实例会被强行绑回 thisArg，属性全挂在别的对象上，new 就废了。",
+        "C": "对。不接原型链，new 出来的对象 instanceof 原函数会是 false，破坏类型体系。",
+        "D": "错。这写成了 call 的行为，bind 的调用方拿到的是一个「已被执行过的返回值」而不是可反复调用的函数。"
+      }
+    },
+    {
+      "id": "q3",
+      "type": "judge",
+      "stem": "小郑说：「手写 call 时把函数临时挂到目标对象上执行完，不 delete 也没关系，反正下次挂载会自动覆盖旧属性。」这种说法正确吗？",
+      "answer": false,
+      "explanation": "不正确。不删除会永久污染目标对象：多出一个莫名属性，可能与业务属性同名冲突（尤其用固定名字挂载时），还可能干扰 for...in 遍历与序列化结果。正确做法是用 Symbol 当属性名、执行完立刻 delete。"
+    }
+  ]
+}

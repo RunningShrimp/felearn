@@ -1,0 +1,44 @@
+{
+  "topic": "s5-mini-react-fiber",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小陈维护一个通讯录页面，列表有上千个节点。老架构（React 15 递归 diff）下，点「按拼音排序」时输入框会卡住近一秒；升级到 Fiber 架构后，diff 期间打字依然流畅。Fiber 架构做到这一点，最关键的一步是什么？",
+      "options": [
+        { "key": "A", "text": "把 diff 计算移到 Web Worker 线程里执行，主线程不再参与" },
+        { "key": "B", "text": "把递归 diff 拆成沿 fiber 链表逐单元处理，render 阶段每个单元后可检查时间片暂停让路，commit 阶段再同步提交" },
+        { "key": "C", "text": "用 requestAnimationFrame 强制浏览器在每个 diff 帧优先处理用户输入" },
+        { "key": "D", "text": "干脆跳过 diff，每次直接整棵树重新创建 DOM，靠浏览器自己优化" }
+      ],
+      "answer": "B",
+      "explanation": "Fiber 的核心是把不可中断的递归 diff 改造成沿 fiber 链表逐格推进的循环：进度存在 nextUnitOfWork 里，render 阶段随时可暂停让位高优任务，算完后 commit 阶段同步一次性提交，保证界面一致。",
+      "perOption": {
+        "A": "错。React 的 diff 始终在主线程，没有移入 Web Worker；可中断靠的是切片，不是换线程。",
+        "B": "对。链表化让进度只需一个 nextUnitOfWork 变量即可保存，render 可暂停、commit 同步提交，正是长任务卡顿的解药。",
+        "C": "错。requestAnimationFrame 是「下一帧渲染前回调」，它并不能中断正在执行的 diff，更不能提升输入事件的优先级。",
+        "D": "错。整树重建既丢状态又更慢，diff 找最小改动仍是必要步骤，Fiber 改变的是「怎么调度 diff」，不是「取消 diff」。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "judge",
+      "stem": "小赵读完 Fiber 资料后说：「既然 render 阶段可以随时中断，那 commit 阶段也可以中断一下，回头接着提交，让用户输入更早被处理。」这种说法正确吗？",
+      "answer": false,
+      "explanation": "不正确。commit 阶段应用的是 render 阶段算好的全部改动，如果中途暂停，用户会看到「更新了一半」的界面，此时的事件也可能读到不一致的 DOM。所以架构约定：render 阶段（纯计算）可中断，commit 阶段（改 DOM）必须同步一口气完成。"
+    },
+    {
+      "id": "q3",
+      "type": "sort",
+      "stem": "小周想给别人讲清楚「Fiber 一次更新从触发到上屏」的完整顺序，请把下面四步按正确顺序排列：",
+      "items": [
+        { "key": "a", "text": "状态变化触发调度，把一次更新任务交给调度器排队" },
+        { "key": "b", "text": "render 阶段：沿 fiber 链表逐单元构建 workInProgress 树并打上 effectTag（可中断）" },
+        { "key": "c", "text": "commit 阶段：把增/改/删清单同步应用到 DOM（不可中断）" },
+        { "key": "d", "text": "浏览器渲染管线绘制，新界面呈现，workInProgress 树转正为 current 树" }
+      ],
+      "answer": ["a", "b", "c", "d"],
+      "explanation": "顺序是：触发调度 → render 阶段可中断地 diff 并打标 → commit 阶段同步提交 → 绘制上屏。可中断只发生在 b 这一段，c、d 必须连贯完成。"
+    }
+  ]
+}

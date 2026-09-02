@@ -1,0 +1,46 @@
+{
+  "topic": "s1-js-scope-closure",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小周写了下面这段代码，然后在控制台连续调用三次 counter()。第三次调用的返回值是多少？\n\nfunction makeCounter() {\n  let count = 0\n  return function () { count += 1; return count }\n}\nconst counter = makeCounter()",
+      "options": [
+        { "key": "A", "text": "1：每次调用 counter 时 makeCounter 重新执行，count 从 0 重新数" },
+        { "key": "B", "text": "3：makeCounter 早已返回，但 count 被闭包记住并共享，三次调用累加" },
+        { "key": "C", "text": "报错 count is not defined：makeCounter 执行完后 count 已销毁" },
+        { "key": "D", "text": "undefined：count 在函数外不可见，读不到" }
+      ],
+      "answer": "B",
+      "explanation": "返回的内层函数与它引用的 count 变量环境构成闭包。makeCounter 虽然执行完毕，但 count 被内层函数引用而无法回收，三次调用共享同一个 count，依次返回 1、2、3。",
+      "perOption": {
+        "A": "错。counter 是同一个函数实例，闭包里只有一份 count，不会每次调用都「重新出生」。",
+        "B": "对。这就是闭包的核心价值：函数携带私有状态跨调用存活。",
+        "C": "错。正因为闭包引用着 count，这份变量环境不会随 makeCounter 返回而销毁，查找沿作用域链能命中。",
+        "D": "错。外层确实访问不到 count（私有性），但内层函数自己沿作用域链读得到，返回的是数字不是 undefined。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "sort",
+      "stem": "把闭包计数器一次完整生命周期的四个阶段按时间先后排序，帮助小周在脑中放一遍「慢电影」：",
+      "items": [
+        { "key": "a", "text": "makeCounter 执行完毕被弹出，但作用域因被 inner 引用而无法销毁" },
+        { "key": "b", "text": "调用 makeCounter()，创建它的函数作用域，count 初始化为 0" },
+        { "key": "c", "text": "调用 counter()（即 inner），沿作用域链向外找到 count 并加一" },
+        { "key": "d", "text": "makeCounter 返回 inner 函数，count 从此被 inner「记住」" }
+      ],
+      "answer": ["b", "d", "a", "c"],
+      "explanation": "顺序是：调用 makeCounter 创建作用域并初始化 count → 返回 inner，count 被它引用记住 → makeCounter 结束但作用域无法回收 → 之后每次调用 counter 都沿作用域链找到同一个 count 累加。",
+      "perOption": {}
+    },
+    {
+      "id": "q3",
+      "type": "judge",
+      "stem": "小王复习时说：「只要代码里用了闭包，就一定会造成内存泄漏。」这种说法正确吗？",
+      "answer": false,
+      "explanation": "不正确。闭包只是让被引用的变量无法回收，这是特性不是缺陷；计数器、防抖等正常用法毫无问题。只有当闭包长期存活（如挂在页面级的全局回调上）且引用着不再需要的大对象、又从不解除引用时，才构成内存泄漏。用完置为 null 即可释放。",
+      "perOption": {}
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "topic": "s5-handwrite-deep-clone",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小杨写了这段代码：const a = { info: { score: 90 } }；const b = { ...a }；b.info.score = 60；然后 console.log(a.info.score)，屏幕上会打印什么？",
+      "options": [
+        { "key": "A", "text": "60：展开运算符只是浅拷贝，b.info 和 a.info 仍指向同一个内部对象" },
+        { "key": "B", "text": "90：{...a} 会递归复制每一层，副本与原对象完全独立" },
+        { "key": "C", "text": "undefined：展开运算符复制后 info 属性会丢失" },
+        { "key": "D", "text": "直接抛出 TypeError：不允许修改嵌套对象的属性" }
+      ],
+      "answer": "A",
+      "explanation": "展开运算符、Object.assign 都只复制第一层（浅拷贝），嵌套的 info 对象在 a、b 之间共享同一份引用，改副本的嵌套层自然牵动原数据——这正是需要深拷贝的原因。",
+      "perOption": {
+        "A": "对。浅拷贝只新建了第一层对象，info 这个嵌套引用被原样复制，两边指向同一内存。",
+        "B": "错。递归复制每一层是深拷贝的行为，{...a} 并没有做这件事，这正是新手最典型的误判。",
+        "C": "错。第一层属性会被正常复制，info 不仅存在而且两边共享，所以才会互相影响。",
+        "D": "错。JS 对象属性的修改完全自由，这里不会有任何语法错误，问题出在引用共享，静悄悄发生。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "multi",
+      "stem": "组内技术分享聊到 JSON.parse(JSON.stringify(obj)) 这行「一行流」深拷贝，下列哪些是它真实存在的问题？（多选）",
+      "options": [
+        { "key": "A", "text": "属性值是函数或 undefined 时会直接丢失" },
+        { "key": "B", "text": "Date 对象会变成 ISO 格式字符串，Map/Set 会变成空对象 {}" },
+        { "key": "C", "text": "遇到循环引用会直接抛错，拷贝失败" },
+        { "key": "D", "text": "它能完整拷贝 Symbol 键和原型链，比手写版更强大" }
+      ],
+      "answer": ["A", "B", "C"],
+      "explanation": "JSON 序列化只为纯数据设计：函数/undefined 丢失、Date 变字符串、Map/Set 变空对象、循环引用直接报错；它既不支持 Symbol 键也不保留原型链，D 恰好说反了。",
+      "perOption": {
+        "A": "对。JSON 格式里根本没有函数和 undefined 的表达方式，序列化时会被静默丢弃。",
+        "B": "对。Date 没有 toJSON 之外的表示，输出的是字符串；Map/Set 序列化结果是 {}，数据全部蒸发。",
+        "C": "对。循环结构无法被序列化，会抛出 Converting circular structure to JSON，一行流直接阵亡。",
+        "D": "错。Symbol 键会被忽略、原型链完全不保留，这两项恰恰是它做不到、手写版能处理的。"
+      }
+    },
+    {
+      "id": "q3",
+      "type": "fill",
+      "stem": "面试现场：手写深拷贝时，用一个 ____ 记录「原对象 → 副本」来解决循环引用死递归；选它而不是 Map，是因为它的键是____引用，不会妨碍原对象被垃圾回收。（每空填一个词，第一空用英文）",
+      "answer": ["WeakMap", "弱"],
+      "accept": [["WeakMap", "weakmap"], ["弱", "weak"]],
+      "explanation": "WeakMap 缓存让递归途中再次遇到同一对象时直接返回已拷贝的副本，掐断死递归；其键为弱引用，外界不再使用原对象时缓存条目自动清除，不会拖长对象生命周期，比 Map 更适合这种临时缓存。"
+    }
+  ]
+}

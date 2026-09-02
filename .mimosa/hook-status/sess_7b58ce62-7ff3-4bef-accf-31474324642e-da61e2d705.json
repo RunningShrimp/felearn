@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "mimosa-hook-status/v1",
+  "recordedAt": "2026-09-02T19:03:16.506Z",
+  "sessionId": "sess_7b58ce62-7ff3-4bef-accf-31474324642e",
+  "event": "PostToolUse",
+  "toolName": "Write",
+  "file": "/Users/didi/.zcode/cli/memories/projects/frontend_knowledge-7c668d39d3fd8aba/memory/frontend-knowledge-site.md",
+  "outcome": "clear",
+  "coverage": "complete",
+  "findingCount": 0,
+  "durationMs": 3,
+  "hostState": "hook_complete",
+  "reportHint": ".mimosa/reports/"
+}

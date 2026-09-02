@@ -1,0 +1,51 @@
+{
+  "topic": "s1-js-es6",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小钱把商品列表声明成了 const list = []，随后同事 review 时指出：他接下来要写 list.push(1) 添加商品。请问这行 push 会发生什么？",
+      "options": [
+        { "key": "A", "text": "报 TypeError：const 声明的数组不允许任何修改" },
+        { "key": "B", "text": "正常执行：const 锁的是变量与值的绑定，往数组里 push 改的是内容，完全合法" },
+        { "key": "C", "text": "push 静默失败：不报错但 list 仍为空数组" },
+        { "key": "D", "text": "list 会被自动转成 let，后续可以整体重新赋值" }
+      ],
+      "answer": "B",
+      "explanation": "const 的语义是「引用不可再绑定」：不能执行 list = 新数组，但修改数组内容（push/pop/改元素）都不涉及重新绑定，完全合法。想彻底只读需要 Object.freeze 或团队约定。",
+      "perOption": {
+        "A": "错。报错的是「整体重新赋值」（list = xxx），修改内容不触发 const 的保护，这是最常被误解的一点。",
+        "B": "对。锁绑定不锁内容：const obj = {} 后改 obj.name 同理合法。",
+        "C": "错。push 是正常的方法调用，既不报错也不会失败，list 会真的多一个元素。",
+        "D": "错。声明类型不会自动改变，const 变量直到作用域结束都不能整体重新赋值。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "multi",
+      "stem": "团队新人培训，小钱负责讲 let/const。下面哪几条他在白板上写的是正确的？",
+      "options": [
+        { "key": "A", "text": "let 和 const 声明的变量都有块级作用域，只在最近的 {} 内有效" },
+        { "key": "B", "text": "在声明语句执行之前访问 let 变量会报 ReferenceError（暂时性死区）" },
+        { "key": "C", "text": "const 声明的对象，其属性也永远不可修改" },
+        { "key": "D", "text": "在同一个块级作用域里 let 一个变量两次是允许的，后者覆盖前者" }
+      ],
+      "answer": ["A", "B"],
+      "explanation": "let/const 具备块级作用域与暂时性死区，声明前访问直接报 ReferenceError。const 只锁绑定不锁内容；同一作用域重复声明 let/const 变量会直接报 SyntaxError。",
+      "perOption": {
+        "A": "对。这正是它们相对 var 的核心改进之一，for 循环里的经典 var 泄漏问题因此消失。",
+        "B": "对。暂时性死区把「读到 undefined」这种隐晦问题变成了显眼的红字报错，更安全。",
+        "C": "错。const 锁的是绑定关系，改属性、push 元素都合法；要冻结内容得用 Object.freeze。",
+        "D": "错。同一块级作用域重复 let/const 同名变量直接报 SyntaxError，var 才允许重复声明覆盖。"
+      }
+    },
+    {
+      "id": "q3",
+      "type": "judge",
+      "stem": "小周看箭头函数写得短，总结说：「箭头函数就是把 function 换个写法，行为完全一样，可以无条件互相替换。」这种说法正确吗？",
+      "answer": false,
+      "explanation": "不正确。箭头函数不只是短写：它没有自己的 this（用定义处外层的，且 call/apply/bind 改不动）、没有 arguments 对象、不能用 new 调用。需要 this 指向调用者的场景（对象方法、原型方法、构造函数）必须用普通函数；箭头函数适合的是回调里想沿用外层 this 的场景。",
+      "perOption": {}
+    }
+  ]
+}

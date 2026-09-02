@@ -1,0 +1,50 @@
+{
+  "topic": "s8-interview-frameworks",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "面试现场：面试官贴出这段代码问「控制台每秒打印什么」——\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  useEffect(() => {\n    const id = setInterval(() => { console.log(count); }, 1000);\n    return () => clearInterval(id);\n  }, []);\n  return <button onClick={() => setCount(count + 1)}>{count}</button>;\n}\n正确答案是：",
+      "options": [
+        { "key": "A", "text": "每秒打印点击后的最新值" },
+        { "key": "B", "text": "永远打印 0：空依赖的 effect 只跑一次，捕获的是首次渲染的旧闭包值" },
+        { "key": "C", "text": "每秒打印的数字自动递增：1、2、3……" },
+        { "key": "D", "text": "什么都不打印：setInterval 里的 this 指向 window" }
+      ],
+      "answer": "B",
+      "explanation": "这就是 Hooks 闭包陷阱：依赖数组为空时 effect 只在首次渲染执行，回调捕获的是当时的 count（0），后续 setCount 产生的新值与这个闭包无关。修法：函数式更新 setCount(c => c + 1) 或把 count 加入依赖数组。",
+      "perOption": {
+        "A": "错。effect 不会因 count 变化重新执行（空依赖），回调拿不到新值。",
+        "B": "对。首次渲染的闭包把 count=0 固定了，这正是面试官想听到的「闭包陷阱」。",
+        "C": "错。打印的永远是捕获的旧值 0，不会自动递增；要递增需用函数式更新。",
+        "D": "错。这行代码没有 this 问题，setInterval 回调不打印是「值被闭包固定」，原因搞错了。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "multi",
+      "stem": "小组代码评审聊到「虚拟 DOM 与 key」，下面四句发言哪些是对的？（多选）",
+      "options": [
+        { "key": "A", "text": "「列表加稳定唯一的 key，能让 diff 精准识别哪些节点该复用、哪些该移动」" },
+        { "key": "B", "text": "「用数组索引当 key，往头部插入元素时，后续节点会错位，带状态的子组件可能串数据」" },
+        { "key": "C", "text": "「虚拟 DOM 一定比直接操作原生 DOM 快，这是它的核心卖点」" },
+        { "key": "D", "text": "「diff 只比较同一层级的节点，节点类型不同就直接销毁重建」" }
+      ],
+      "answer": ["A", "B", "D"],
+      "explanation": "A/B/D 是虚拟 DOM 与 diff 的标准机制描述；C 是常见误区——虚拟 DOM 需要额外的对象构建与 diff 开销，不一定比精心的原生操作快，它的价值在声明式、可维护与批量最小更新。",
+      "perOption": {
+        "A": "对。key 就是节点的「身份证」，diff 靠它做新旧映射。",
+        "B": "对。索引当 key 时插入/删除会让 key 与内容的对应关系错位，是真实项目的经典 bug 来源。",
+        "C": "错。虚拟 DOM 有构建对象和 diff 的额外成本，性能优势来自「最小化真实 DOM 操作」和可维护性，不是绝对更快。",
+        "D": "对。同层比较 + 类型不同即销毁重建，是各家 diff 的共同基线策略。"
+      }
+    },
+    {
+      "id": "q3",
+      "type": "judge",
+      "stem": "小张在模拟面试里说：「React 里调用 setState 之后，页面的 DOM 会立刻同步更新。」这种说法正确吗？",
+      "answer": false,
+      "explanation": "不正确。setState 只是「发起一次更新请求」：React 会把它标记后交给调度器，在同一轮内批量处理，重跑组件、diff 完成后才提交 DOM。在 React 18 中即使是 setTimeout/原生事件里的多次 setState 也会自动批处理，所以 setState 后同步读取到的仍是旧值（想要「更新后」的值应使用函数式更新或 useEffect）。"
+    }
+  ]
+}

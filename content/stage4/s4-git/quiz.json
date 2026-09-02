@@ -1,0 +1,44 @@
+{
+  "topic": "s4-git",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "stem": "小李改好了 3 个文件，兴冲冲地直接执行 git commit -m \"fix: 修复页脚错位\"，结果 Git 提示提交里没有任何改动（nothing to commit）。最可能的原因是？",
+      "options": [
+        { "key": "A", "text": "commit 只打包暂存区的内容，他忘了先执行 git add 把改动放进暂存区" },
+        { "key": "B", "text": "文件必须先关闭保存才能被 Git 识别，他没保存文件" },
+        { "key": "C", "text": "commit 之前必须先 git pull 拉取远程最新代码，否则不允许提交" },
+        { "key": "D", "text": "他的电脑没配置 user.name 和 user.email，Git 拒绝生成提交" }
+      ],
+      "answer": "A",
+      "explanation": "Git 的三区模型：改动先存在于工作区，必须 git add 进入暂存区，git commit 才会把暂存区内容打包成快照。跳过 add 直接 commit，购物车是空的，自然 nothing to commit。",
+      "perOption": {
+        "A": "对。这正是工作区 → 暂存区 → 本地仓库三步动线中最常被跳过的一步。",
+        "B": "错。没保存的改动只留在编辑器缓冲区、Git 确实看不到，这种情况下也会 nothing to commit；但题干说「改好了 3 个文件」，编辑器通常已落盘，最可能的还是忘了 add——commit 只认暂存区。",
+        "C": "错。pull 不是 commit 的前置条件；不先 pull 最多导致之后 push 时被拒绝，不影响本地提交。",
+        "D": "错。未配置身份时 Git 会在 commit 时直接报错要求配置，错误信息完全不同，而不是显示 nothing to commit。"
+      }
+    },
+    {
+      "id": "q2",
+      "type": "judge",
+      "stem": "小王为了让 main 分支历史保持一条直线，把自己已经 push 到远程、同事也已经拉取过的功能分支 rebase 到了最新 main 上，并强推覆盖了远程分支。这种做法正确吗？",
+      "answer": false,
+      "explanation": "不正确。rebase 会改写提交（同样的改动生成新的提交编号）。公共分支上的提交已被协作者拉取依赖，强行改写会让队友的本地历史与远程对不上号，轻则反复冲突、重则丢提交。铁律：rebase 只用于整理自己尚未分享的私有提交；公共分支的合入用 merge 保真实。"
+    },
+    {
+      "id": "q3",
+      "type": "sort",
+      "stem": "小林是第一次参与团队协作，请把下面的操作按正确顺序排列，帮她走通「功能分支 → 合入主干」的完整动线：",
+      "items": [
+        { "key": "a", "text": "编写代码，git add 暂存并 git commit 小步提交" },
+        { "key": "b", "text": "git pull 拉取最新 main，再 git switch -c feat-x 从它切出功能分支" },
+        { "key": "c", "text": "git push 把功能分支推送到远程仓库" },
+        { "key": "d", "text": "发起 Pull Request，请同事 review 后合并进 main" }
+      ],
+      "answer": ["b", "a", "c", "d"],
+      "explanation": "标准动线：先基于最新主干开分支（避免一开始就落后）→ 在分支上小步提交 → push 到远程 → 发起 PR 走代码审查后合入。顺序颠倒（先 commit 再开分支、或没 push 就想发起 PR）都会让协作流程卡住。"
+    }
+  ]
+}
