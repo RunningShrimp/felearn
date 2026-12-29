@@ -1,5 +1,7 @@
 # 前端学习地图（felearn）
 
+[在线学习](https://runningshrimp.github.io/felearn/)　[全部学习站](https://runningshrimp.github.io/my-navigation/)　[按主题自测](https://runningshrimp.github.io/big-front-knowledge/)
+
 一个部署在 GitHub Pages 的**纯静态**前端交互式学习站点：60 个知识点（八阶段）组成 SVG 学习地图，每个知识点带小白讲解、交互动画、随堂判题、间隔复习（SM-2 简化）与错题本。全部判题/进度/复习逻辑在浏览器内完成，进度保存在 localStorage（`felearn:v1`），无任何服务端。
 
 ## 本地开发
@@ -38,7 +40,7 @@ src/
   views/                   地图 / 知识点 / 错题本 / 复习 四个页面
   anims/                   动画引擎 + 20 个注册动画组件
   styles/main.css          全站样式（深色，移动端适配）
-.github/workflows/deploy.yml  push main → 构建并部署 GitHub Pages
+.github/workflows/deploy.yml  推送时校验，手动运行时可发布
 ```
 
 ## 内容管线（构建期）
@@ -54,22 +56,16 @@ src/
 
 管线对内容缺失宽容：只有 1 个知识点也能构建成功（不存在的依赖边自动忽略并告警）。
 
-## 一键部署到 GitHub Pages
+## 发布到 GitHub Pages
 
-1. 在 GitHub 新建一个仓库（Public）。
-2. 本地执行：
+源码在 `main`，线上站点从 `gh-pages` 根目录发布。推送源码只触发检查。发布前在仓库根目录运行以下命令。
 
-   ```bash
-   git init
-   git add -A
-   git commit -m "init: 前端学习地图"
-   git branch -M main
-   git remote add origin https://github.com/<你的用户名>/<仓库名>.git
-   git push -u origin main
-   ```
+```bash
+npm ci
+npm run validate:content -- --strict
+npm run build
+```
 
-3. 打开仓库 **Settings → Pages → Build and deployment → Source 选择 “GitHub Actions”**。
-4. 之后每次 push 到 `main`，`.github/workflows/deploy.yml` 会自动：`npm ci → validate → build → deploy`。
-5. 稍等一两分钟，访问 `https://<你的用户名>.github.io/<仓库名>/` 即可。
+确认检查通过后，在独立工作区检出最新的 `gh-pages`，将 `dist/` 下的内容复制到发布分支的根目录。保留发布分支中的 `.nojekyll` 等配置。检查差异并提交后，推送 `gh-pages`。
 
-> 产物全部为相对路径（`base: './'`），部署在任意子路径都能直接打开，无需配置仓库名。
+发布后核对线上首页和练习页，并确认 `sitemap.xml`、`robots.txt`、`llms.txt` 和 `sw.js` 均可访问。仅在将 Pages 来源切换为 GitHub Actions 后，才使用手动部署工作流。

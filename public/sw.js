@@ -13,7 +13,7 @@ self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.filter(function (k) {
-        return k !== SHELL_CACHE && k !== PAGE_CACHE;
+        return /^felearn-(shell|pages)-v\d+$/.test(k) && k !== SHELL_CACHE && k !== PAGE_CACHE;
       }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
@@ -29,7 +29,7 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
-  if (url.origin !== location.origin) return;
+  if (url.origin !== location.origin || !url.href.startsWith(self.registration.scope)) return;
 
   if (req.mode === 'navigate') {
     var key = pageKey(req);
